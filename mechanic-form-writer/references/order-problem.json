@@ -1,0 +1,59 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "surface": "order_status",
+    "destination": "task",
+    "name": "Report an order problem",
+    "title": "Report an order problem",
+    "description": "Tell us what went wrong with this order so our team can help.",
+    "submitLabel": "Send request",
+    "confirmation": "Your request has been received. Our team will review it.",
+    "eventTopic": "user/order/problem",
+    "fields": [
+      {
+        "id": "problem",
+        "type": "select",
+        "key": "problem",
+        "label": "What went wrong?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [
+          {
+            "label": "An item arrived damaged",
+            "value": "damaged_item",
+            "id": "damaged_item"
+          },
+          {
+            "label": "An item is missing",
+            "value": "missing_item",
+            "id": "missing_item"
+          },
+          {
+            "label": "The wrong item arrived",
+            "value": "wrong_item",
+            "id": "wrong_item"
+          },
+          {
+            "label": "Something else",
+            "value": "other",
+            "id": "other"
+          }
+        ]
+      },
+      {
+        "id": "message",
+        "type": "textarea",
+        "key": "message",
+        "label": "Tell us more",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": []
+      }
+    ]
+  },
+  "webhook": null
+}

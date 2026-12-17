@@ -2,19 +2,27 @@
 name: mechanic-cli
 description: >
   Use this skill whenever the user is working with the Mechanic CLI, a Mechanic task repo,
-  Function draft files and saved cart previews, local task development, task sync, task preview, task publish, API tokens,
+  portable Form definitions, Form test cases, Function drafts and saved cart previews, local task development, task sync, task preview, task publish, API tokens,
   bundled/unbundled task helper directories, or commands like mechanic init, mechanic doctor,
   mechanic shop status, mechanic tasks list, mechanic tasks open, mechanic tasks pull,
   mechanic tasks status, mechanic tasks preview, mechanic tasks diff, mechanic tasks publish,
   mechanic tasks bundle, mechanic tasks unbundle, or mechanic github init.
-  Use it for task sync and Function draft management in Mechanic CLI projects. For writing or debugging
+  Use it for task sync, Form checks and Function draft management in Mechanic CLI projects. For writing or debugging
   the Liquid task logic itself, use the mechanic-task-writer skill first, then return to this
   skill to preview, diff, and publish.
 ---
 
 # Mechanic CLI
 
-Use the Function workflow below for cart and checkout rules. Use the task workflow for Liquid tasks and their helper directories.
+Choose the writer for the work. Use `mechanic-task-writer` for Liquid event handlers, `mechanic-form-writer` for Forms and `mechanic-function-writer` for cart and checkout rules. Use the CLI for checks, review and authorized changes.
+
+## Shared writing guides and draft creation
+
+Check the installed subcommand's help first. In builds with the shared writers, use `mechanic tasks guide --section core`, `mechanic forms guide` and `mechanic functions guide` offline. Add `--json` to inspect the version and digest. Compare these across clients if instructions differ. Keep examples synthetic and preserve the checks when repairing a definition.
+
+For Forms use `mechanic forms validate <file>` and `mechanic forms preview <file> --cases <file>`. Keep answers and expectations separate from the portable Form. Review each result even when the file imports successfully.
+
+For a staging request to create a new unpublished Form or inactive Function, follow [reviewed builder creation](references/reviewed-builder-creation.md). Use the reviewed commands only. If unavailable, leave the work local. The ordinary linked Function workflow below is separate.
 
 Use user-facing language around `publish`, not `push`, unless you are referring to Git.
 

@@ -1,0 +1,27 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "surface": "pos",
+    "destination": "cart_item",
+    "name": "Add engraving",
+    "title": "Add engraving",
+    "description": "Confirm the wording with the customer, then save it with this item.",
+    "submitLabel": "Save to item",
+    "confirmation": "Saved to item",
+    "fields": [
+      {
+        "id": "engraving_text",
+        "type": "text",
+        "key": "engraving_text",
+        "label": "Engraving text",
+        "helpText": "Enter the wording exactly as it should appear.",
+        "placeholder": "",
+        "required": true,
+        "choices": []
+      }
+    ]
+  },
+  "webhook": null
+}

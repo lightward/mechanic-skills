@@ -198,9 +198,7 @@ Define realistic preview scenarios for testing:
       "event_attributes": {
         "topic": "shopify/orders/create",
         "data": {
-          "order": {
-            "admin_graphql_api_id": "gid://shopify/Order/1234567890"
-          }
+          "admin_graphql_api_id": "gid://shopify/Order/1234567890"
         }
       }
     }
@@ -678,7 +676,7 @@ Since everything is async, use events to chain operations:
 ### Preview Mode
 
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% assign order = hash %}
   {% assign order["admin_graphql_api_id"] = "gid://shopify/Order/1234567890" %}
   {% assign order["name"] = "#1001" %}
@@ -1057,7 +1055,7 @@ Validate options with `{% error %}` tag:
 ### 1. Always Mock Preview Data
 
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% comment %} Mock all paths your logic uses {% endcomment %}
   {% capture result_json %}
     {
@@ -1138,7 +1136,7 @@ Validate options with `{% error %}` tag:
 {
   "name": "Auto-tag orders over $100",
   "docs": "This task automatically tags orders with a value over $100 as 'high-value'.",
-  "script": "{% if event.preview %}\n  {% assign order = hash %}\n  {% assign order[\"admin_graphql_api_id\"] = \"gid://shopify/Order/1234\" %}\n  {% assign order[\"name\"] = \"#1001\" %}\n  {% assign order[\"totalPriceSet\"] = hash %}\n  {% assign order[\"totalPriceSet\"][\"shopMoney\"] = hash %}\n  {% assign order[\"totalPriceSet\"][\"shopMoney\"][\"amount\"] = \"150.00\" %}\n{% endif %}\n\n{% assign threshold = options.threshold__number_required | default: 100 %}\n{% assign tag_to_add = options.tag__required | default: \"high-value\" %}\n\n{% assign order_value = order.totalPriceSet.shopMoney.amount | times: 1.0 %}\n\n{% if order_value > threshold %}\n  {% action \"shopify\" %}\n    mutation {\n      tagsAdd(\n        id: {{ order.admin_graphql_api_id | json }}\n        tags: {{ tag_to_add | json }}\n      ) {\n        userErrors { field message }\n      }\n    }\n  {% endaction %}\n  \n  {% log message: \"Tagged high-value order\", order: order.name, value: order_value %}\n{% endif %}",
+  "script": "{% if event.preview and event.data == nil %}\n  {% assign order = hash %}\n  {% assign order[\"admin_graphql_api_id\"] = \"gid://shopify/Order/1234\" %}\n  {% assign order[\"name\"] = \"#1001\" %}\n  {% assign order[\"totalPriceSet\"] = hash %}\n  {% assign order[\"totalPriceSet\"][\"shopMoney\"] = hash %}\n  {% assign order[\"totalPriceSet\"][\"shopMoney\"][\"amount\"] = \"150.00\" %}\n{% endif %}\n\n{% assign threshold = options.threshold__number_required | default: 100 %}\n{% assign tag_to_add = options.tag__required | default: \"high-value\" %}\n\n{% assign order_value = order.totalPriceSet.shopMoney.amount | times: 1.0 %}\n\n{% if order_value > threshold %}\n  {% action \"shopify\" %}\n    mutation {\n      tagsAdd(\n        id: {{ order.admin_graphql_api_id | json }}\n        tags: {{ tag_to_add | json }}\n      ) {\n        userErrors { field message }\n      }\n    }\n  {% endaction %}\n  \n  {% log message: \"Tagged high-value order\", order: order.name, value: order_value %}\n{% endif %}",
   "subscriptions": ["shopify/orders/create"],
   "options": {
     "threshold__number_required": 100,
@@ -1617,7 +1615,7 @@ Common patterns:
 
 **Fix**: Ensure preview covers all code paths:
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% comment %} Mock ALL required data {% endcomment %}
   {% assign order = hash %}
   {% assign order["id"] = "gid://shopify/Order/1234" %}

@@ -1,0 +1,175 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Warranty request",
+    "title": "Request warranty support",
+    "description": "Tell us about your product and what happened so we can review your request.",
+    "submitLabel": "Send warranty request",
+    "confirmation": "Thanks! Your request has been submitted.",
+    "steps": [
+      {
+        "id": "product",
+        "title": "Your product"
+      },
+      {
+        "id": "issue",
+        "title": "What happened"
+      },
+      {
+        "id": "contact",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "product",
+        "type": "text",
+        "key": "product",
+        "label": "Product name or model",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "product"
+      },
+      {
+        "id": "serial_number",
+        "type": "text",
+        "key": "serial_number",
+        "label": "Serial number",
+        "helpText": "Optional. You may find this on the product or its packaging.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "product"
+      },
+      {
+        "id": "purchase_date",
+        "type": "date",
+        "key": "purchase_date",
+        "label": "Purchase date",
+        "helpText": "",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "product"
+      },
+      {
+        "id": "has_order_number",
+        "type": "radio",
+        "key": "has_order_number",
+        "label": "Do you have an order number?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [
+          {
+            "id": "yes",
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "id": "no",
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "stepId": "product"
+      },
+      {
+        "id": "order_number",
+        "type": "text",
+        "key": "order_number",
+        "label": "Order number",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "product",
+        "condition": {
+          "fieldId": "has_order_number",
+          "operator": "equals",
+          "value": "yes"
+        }
+      },
+      {
+        "id": "receipt",
+        "type": "file",
+        "key": "receipt",
+        "label": "Proof of purchase",
+        "helpText": "Optional. A receipt or order confirmation helps us find your purchase.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "product",
+        "condition": {
+          "fieldId": "has_order_number",
+          "operator": "equals",
+          "value": "no"
+        },
+        "acceptedExtensions": ".jpg, .jpeg, .png, .pdf",
+        "maxFileSizeMb": 2
+      },
+      {
+        "id": "issue",
+        "type": "textarea",
+        "key": "issue",
+        "label": "What happened?",
+        "helpText": "Describe the problem and when you first noticed it.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "issue"
+      },
+      {
+        "id": "photo",
+        "type": "file",
+        "key": "photo",
+        "label": "Photo of the problem",
+        "helpText": "Optional. Show the issue if you can.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "issue",
+        "acceptedExtensions": ".jpg, .jpeg, .png",
+        "maxFileSizeMb": 2
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "key": "name",
+        "label": "Your name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "phone",
+        "type": "tel",
+        "key": "phone",
+        "label": "Phone number",
+        "helpText": "Optional. Include this if you would prefer a call.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "contact"
+      }
+    ]
+  },
+  "webhook": null
+}

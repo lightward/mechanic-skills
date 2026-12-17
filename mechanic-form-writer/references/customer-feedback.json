@@ -1,0 +1,70 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Customer feedback",
+    "title": "How did we do?",
+    "description": "We would love to hear about your experience.",
+    "submitLabel": "Send feedback",
+    "confirmation": "Thanks for sharing your feedback!",
+    "steps": [
+      {
+        "id": "feedback",
+        "title": "Your feedback"
+      }
+    ],
+    "fields": [
+      {
+        "id": "rating",
+        "type": "rating",
+        "key": "rating",
+        "label": "How would you rate your experience?",
+        "helpText": "1 is poor; 5 is excellent.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "feedback"
+      },
+      {
+        "id": "comments",
+        "type": "textarea",
+        "key": "comments",
+        "label": "What would you like us to know?",
+        "helpText": "",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "feedback"
+      },
+      {
+        "id": "wants_reply",
+        "type": "checkbox",
+        "key": "wants_reply",
+        "label": "I would like a reply",
+        "helpText": "",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "feedback"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "feedback",
+        "condition": {
+          "fieldId": "wants_reply",
+          "operator": "equals",
+          "value": "true"
+        }
+      }
+    ]
+  },
+  "webhook": null
+}

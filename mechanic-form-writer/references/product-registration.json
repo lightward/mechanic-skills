@@ -1,0 +1,76 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Product registration",
+    "title": "Register your product",
+    "description": "Share your purchase details so we can identify your product if you need support.",
+    "submitLabel": "Submit registration",
+    "confirmation": "Thanks! We received your registration details.",
+    "steps": [
+      {
+        "id": "details",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "product_id",
+        "type": "select",
+        "key": "product_id",
+        "label": "Product",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details",
+        "catalog": {
+          "collectionId": null,
+          "collectionTitle": "Choose a collection",
+          "mode": "products",
+          "availableOnly": false,
+          "showPrice": false
+        }
+      },
+      {
+        "id": "serial_number",
+        "type": "text",
+        "key": "serial_number",
+        "label": "Serial number",
+        "helpText": "Look on the product or its packaging.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details",
+        "validation": {
+          "maxLength": 100,
+          "message": "Enter a serial number of 100 characters or fewer."
+        }
+      },
+      {
+        "id": "purchase_date",
+        "type": "date",
+        "key": "purchase_date",
+        "label": "Purchase date",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details"
+      }
+    ]
+  },
+  "webhook": null
+}

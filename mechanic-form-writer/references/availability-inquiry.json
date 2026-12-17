@@ -1,0 +1,65 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Availability inquiry",
+    "title": "Ask about availability",
+    "description": "Choose the item you’re looking for, even if it’s sold out.",
+    "submitLabel": "Send question",
+    "confirmation": "Thanks! We received your question.",
+    "steps": [
+      {
+        "id": "details",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "variant_id",
+        "type": "select",
+        "key": "variant_id",
+        "label": "Item",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details",
+        "catalog": {
+          "collectionId": null,
+          "collectionTitle": "Choose a collection",
+          "mode": "variants",
+          "availableOnly": false,
+          "showPrice": false
+        }
+      },
+      {
+        "id": "question",
+        "type": "textarea",
+        "key": "question",
+        "label": "What would you like to know?",
+        "helpText": "Include any size, quantity or timing details.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details",
+        "validation": {
+          "maxLength": 500,
+          "message": "Keep your question to 500 characters or fewer."
+        }
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details"
+      }
+    ]
+  },
+  "webhook": null
+}

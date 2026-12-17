@@ -1,0 +1,82 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "webhook": null,
+  "definition": {
+    "version": 2,
+    "name": "Add a gift message",
+    "title": "Add a gift message",
+    "description": "Add the recipient’s details and a personal message to your order.",
+    "submitLabel": "Save gift message",
+    "confirmation": "Your gift message is saved to your cart. You can now continue to checkout.",
+    "destination": "cart",
+    "presentation": {
+      "mode": "button",
+      "openerStyle": "link",
+      "buttonLabel": "Add a gift message"
+    },
+    "visibility": {
+      "enabled": true,
+      "match": "all",
+      "rules": [
+        {
+          "type": "cart_quantity",
+          "operator": "at_least",
+          "value": 1
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "gift",
+        "title": "Your gift"
+      }
+    ],
+    "fields": [
+      {
+        "id": "sender_name",
+        "key": "sender_name",
+        "type": "text",
+        "label": "Your name",
+        "helpText": "The name your recipient will see.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "gift"
+      },
+      {
+        "id": "recipient_name",
+        "key": "recipient_name",
+        "type": "text",
+        "label": "Recipient’s name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "gift"
+      },
+      {
+        "id": "recipient_email",
+        "key": "recipient_email",
+        "type": "email",
+        "label": "Recipient’s email address",
+        "helpText": "Enter the recipient’s email address.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "gift"
+      },
+      {
+        "id": "gift_message",
+        "key": "gift_message",
+        "type": "textarea",
+        "label": "Gift message",
+        "helpText": "Leave a personal note for your recipient.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "gift"
+      }
+    ]
+  }
+}

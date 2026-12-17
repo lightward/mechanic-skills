@@ -1,0 +1,176 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Wholesale application",
+    "title": "Apply to buy wholesale",
+    "description": "Tell us about your business and the products you are interested in.",
+    "submitLabel": "Send application",
+    "confirmation": "Thanks! Your wholesale application has been submitted for review.",
+    "steps": [
+      {
+        "id": "business",
+        "title": "Your business"
+      },
+      {
+        "id": "interests",
+        "title": "What you’re looking for"
+      },
+      {
+        "id": "contact",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "business_name",
+        "type": "text",
+        "key": "business_name",
+        "label": "Business name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "business"
+      },
+      {
+        "id": "website",
+        "type": "url",
+        "key": "website",
+        "label": "Business website",
+        "helpText": "Optional. Include the full address, starting with https://.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "business"
+      },
+      {
+        "id": "business_type",
+        "type": "radio",
+        "key": "business_type",
+        "label": "How do you sell?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [
+          {
+            "id": "online",
+            "value": "online",
+            "label": "Online"
+          },
+          {
+            "id": "retail",
+            "value": "retail",
+            "label": "In a physical store"
+          },
+          {
+            "id": "both",
+            "value": "both",
+            "label": "Both"
+          },
+          {
+            "id": "other",
+            "value": "other",
+            "label": "Another way"
+          }
+        ],
+        "stepId": "business"
+      },
+      {
+        "id": "business_type_details",
+        "type": "text",
+        "key": "business_type_details",
+        "label": "Tell us a little more",
+        "helpText": "",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "business",
+        "condition": {
+          "fieldId": "business_type",
+          "operator": "equals",
+          "value": "other"
+        }
+      },
+      {
+        "id": "location",
+        "type": "text",
+        "key": "location",
+        "label": "City and country",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "business"
+      },
+      {
+        "id": "products",
+        "type": "textarea",
+        "key": "products",
+        "label": "Which products interest you?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "interests"
+      },
+      {
+        "id": "volume",
+        "type": "text",
+        "key": "volume",
+        "label": "Estimated order quantity",
+        "helpText": "Optional. An estimate is fine.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "interests"
+      },
+      {
+        "id": "about",
+        "type": "textarea",
+        "key": "about",
+        "label": "Anything else we should know?",
+        "helpText": "",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "interests"
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "key": "name",
+        "label": "Your name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "phone",
+        "type": "tel",
+        "key": "phone",
+        "label": "Phone number",
+        "helpText": "Optional. Include this if you would prefer a call.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "contact"
+      }
+    ]
+  },
+  "webhook": null
+}

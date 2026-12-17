@@ -74,7 +74,7 @@ This JSON can be directly imported into Mechanic via the task import feature.
 
 ### Preview Mode
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% assign order = hash %}
   {% assign order["id"] = "gid://shopify/Order/1234" %}
 {% endif %}

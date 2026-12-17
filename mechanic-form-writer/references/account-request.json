@@ -1,0 +1,28 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "surface": "customer_account",
+    "destination": "task",
+    "name": "Ask a question",
+    "title": "Ask a question",
+    "description": "Send our team a question about your account.",
+    "submitLabel": "Send request",
+    "confirmation": "Your request has been received.",
+    "eventTopic": "user/customer_account/request",
+    "fields": [
+      {
+        "id": "message",
+        "type": "textarea",
+        "key": "message",
+        "label": "How can we help?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": []
+      }
+    ]
+  },
+  "webhook": null
+}

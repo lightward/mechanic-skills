@@ -1,0 +1,115 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Request a quote",
+    "title": "Request a quote",
+    "description": "Share what you have in mind so we can prepare a quote.",
+    "submitLabel": "Request a quote",
+    "confirmation": "Thanks! Your request has been submitted.",
+    "steps": [
+      {
+        "id": "requirements",
+        "title": "What you need"
+      },
+      {
+        "id": "contact",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "product_or_project",
+        "type": "text",
+        "key": "product_or_project",
+        "label": "Product or project",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "requirements"
+      },
+      {
+        "id": "quantity",
+        "type": "number",
+        "key": "quantity",
+        "label": "Quantity",
+        "helpText": "Optional. How many do you need?",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "requirements"
+      },
+      {
+        "id": "requirements",
+        "type": "textarea",
+        "key": "requirements",
+        "label": "What are you looking for?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "requirements"
+      },
+      {
+        "id": "attachment",
+        "type": "file",
+        "key": "attachment",
+        "label": "Reference file",
+        "helpText": "Optional. Add a drawing, photo, or specification.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "requirements",
+        "acceptedExtensions": ".jpg, .jpeg, .png, .pdf",
+        "maxFileSizeMb": 3
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "key": "name",
+        "label": "Your name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "phone",
+        "type": "tel",
+        "key": "phone",
+        "label": "Phone number",
+        "helpText": "Optional. Include this if you would prefer a call.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "needed_by",
+        "type": "date",
+        "key": "needed_by",
+        "label": "When do you need it?",
+        "helpText": "Optional. Share your preferred date.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "contact"
+      }
+    ]
+  },
+  "webhook": null
+}

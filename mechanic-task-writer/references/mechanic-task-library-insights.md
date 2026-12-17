@@ -81,7 +81,7 @@ Tasks often subscribe to multiple events for comprehensive automation:
 
 **Common Preview Pattern**:
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% assign order = hash %}
   {% assign order["id"] = "gid://shopify/Order/1234567890" %}
   {% assign order["name"] = "#1001" %}

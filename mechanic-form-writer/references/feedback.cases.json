@@ -1,0 +1,17 @@
+[
+  {
+    "name": "No reply hides the email and ignores a stale answer",
+    "answers": {"rating":"5","wants_reply":false,"email":"old@example.com"},
+    "expected": {"visible":["rating","comments","wants_reply"],"errors":[],"fields":{"rating":"5","comments":"","wants_reply":"false"}}
+  },
+  {
+    "name": "Requesting a reply requires an email",
+    "answers": {"rating":"4","wants_reply":true},
+    "expected": {"visible":["rating","comments","wants_reply","email"],"errors":["email"]}
+  },
+  {
+    "name": "A valid reply submits all four values",
+    "answers": {"rating":"4","comments":" Good ","wants_reply":true,"email":"reader@example.com"},
+    "expected": {"errors":[],"fields":{"rating":"4","comments":"Good","wants_reply":"true","email":"reader@example.com"}}
+  }
+]

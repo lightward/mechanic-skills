@@ -1,0 +1,123 @@
+[
+  {
+    "name": "Ordinary stage ignores a stale exception note",
+    "answers": {
+      "order": "#1001",
+      "stage": "assembly",
+      "note": "Late"
+    },
+    "expected": {
+      "visible": [
+        "order",
+        "stage"
+      ],
+      "errors": [],
+      "fields": {
+        "order_name": "#1001",
+        "manufacturing_stage": "assembly"
+      }
+    }
+  },
+  {
+    "name": "Exception requires a note",
+    "answers": {
+      "order": "#1001",
+      "stage": "exception"
+    },
+    "expected": {
+      "visible": [
+        "order",
+        "stage",
+        "note"
+      ],
+      "errors": [
+        "note"
+      ]
+    }
+  },
+  {
+    "name": "Exception with note submits",
+    "answers": {
+      "order": "#1001",
+      "stage": "exception",
+      "note": "  Broken lathe  "
+    },
+    "expected": {
+      "visible": [
+        "order",
+        "stage",
+        "note"
+      ],
+      "errors": [],
+      "fields": {
+        "order_name": "#1001",
+        "manufacturing_stage": "exception",
+        "exception_note": "Broken lathe"
+      }
+    }
+  },
+  {
+    "name": "Missing order",
+    "answers": {
+      "stage": "ready"
+    },
+    "expected": {
+      "visible": [
+        "order",
+        "stage"
+      ],
+      "errors": [
+        "order"
+      ]
+    }
+  },
+  {
+    "name": "Missing stage",
+    "answers": {
+      "order": "#1001"
+    },
+    "expected": {
+      "visible": [
+        "order",
+        "stage"
+      ],
+      "errors": [
+        "stage"
+      ]
+    }
+  },
+  {
+    "name": "Unknown stage",
+    "answers": {
+      "order": "#1001",
+      "stage": "typo"
+    },
+    "expected": {
+      "visible": [
+        "order",
+        "stage"
+      ],
+      "errors": [
+        "stage"
+      ]
+    }
+  },
+  {
+    "name": "Blank exception note",
+    "answers": {
+      "order": "#1001",
+      "stage": "exception",
+      "note": "  "
+    },
+    "expected": {
+      "visible": [
+        "order",
+        "stage",
+        "note"
+      ],
+      "errors": [
+        "note"
+      ]
+    }
+  }
+]
