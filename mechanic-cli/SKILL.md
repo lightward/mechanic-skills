@@ -24,6 +24,10 @@ Use `mechanic-function-writer` when designing a checkout rule. A Function file i
 
 When checking a proposed edit against the shop, use `mechanic functions preview <file> --shop` and `mechanic functions validate <file> --shop`. For a request to publish an already-saved Function on a shop enabled for CLI publishing, review the preview and `mechanic functions publish <file> --dry-run`. An explicit publication request authorizes `mechanic functions publish <file>`. Retry an interrupted publication from the same file and project to reuse the request ID.
 
+## Reviewed task authoring on staging
+
+When the user requests the staging pilot, read [the staging workflow](references/stateless-task-authoring.md) before using Ask Mechanic, the CLI or MCP. Send the complete task and synthetic examples on each preview. Check the shop and target, preserve every expectation during repairs and leave confirmation to the person. Keep the review token out of chat. If the pilot is unavailable, stop before saving.
+
 ## Task workflow
 
 First check whether the repo is initialized.
@@ -144,8 +148,9 @@ Preview reports sample event results, action failures, validation errors, and Sh
 permissions detected by the previewed code paths. Missing Shopify permissions cannot be
 approved through the API; they are approved in Mechanic after the task is published or enabled.
 
-Preview may use real shop event samples selected by Mechanic. Do not paste verbose or JSON
-preview output into public places without checking for shop data first.
+CLI previews use supplied events or topic samples. The editor can also use shop events.
+Keep verbose and JSON output private. Check every expected outcome, including cases where
+the task should do nothing. A failed check can occur with zero failed runs.
 
 ## Shop Status
 
