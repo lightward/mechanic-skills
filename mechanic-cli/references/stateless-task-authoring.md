@@ -28,3 +28,5 @@ Read the status even on HTTP 200. Explain mismatches, examples that never ran an
 Only save the reviewed content disabled. Never enable a task or grant permissions through this flow. Reviews expire in 15 minutes. After HTTP 409 or a changed target, inspect the latest task and start a new review. On 429, respect `Retry-After`. Never automatically replay a write or a declined approval. If the response was lost, verify the task list first.
 
 Each shop has 30 authoring previews, 6 reviewed saves and 10 creation requests per minute across clients. Shared preview budgets also apply. At HTTP 422, explain the default of 100 saved tasks including disabled tasks and the option to request an increase from team@usemechanic.com. Existing tasks can still be edited, previewed and deleted. Never delete tasks to bypass the limit.
+
+After the save, stop. For a subsequent, explicit request to go live or turn an item off, follow [reviewed live changes](reviewed-live-changes.md). The save review cannot authorize that change.

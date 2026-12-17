@@ -40,3 +40,5 @@ Explain the shop, the complete normalized definition and what the tests establis
 ## Confirm the result
 
 The CLI and MCP send the builder definition for review. Form answers stay local. Function carts are part of the definition. Keep the receipt private. After a change, expiry (15 minutes), refusal or HTTP 409, preview again. On 429 wait for `Retry-After`. A 422 capacity response requires checking the saved resource limit. Never delete resources to make room. If a write is uncertain, inspect Mechanic first. Never replay a save automatically. Report success only for the intended shop, returned ID and inactive state.
+
+After the save, stop. For a subsequent, explicit request to go live or turn an item off, follow [reviewed live changes](reviewed-live-changes.md). The save review cannot authorize that change.

@@ -15,7 +15,7 @@ These skills work with any coding agent that supports the [Agent Skills](https:/
 
 ## Local authoring checks
 
-Use matching builds for the staging pilot. Read the [Task review](mechanic-cli/references/stateless-task-authoring.md) and [Form and Function review](mechanic-cli/references/reviewed-builder-creation.md) instructions first. Staging saves require human confirmation. Installing the released skills does not enable shop access or activate an assistant.
+Use matching builds for the staging pilot. Read the [Task review](mechanic-cli/references/stateless-task-authoring.md) and [Form and Function review](mechanic-cli/references/reviewed-builder-creation.md) instructions first. Staging saves require human confirmation. A separate, optional [live change review](mechanic-cli/references/reviewed-live-changes.md) covers enabling and disabling Tasks, publishing and unpublishing Forms, and activating and deactivating Functions. Each action needs fresh confirmation and can affect a real shop. Installing the released skills does not enable shop access or activate an assistant.
 
 The skill folders own the writing instructions. The UI supplies Form templates, portable schemas and the builders used to check examples. The sync scripts regenerate the clients’ pinned copies. The API verifies the digest and uses the guide selected in the saved tool call. Form cases travel separately from the definition. Function test carts stay inside it.
 
