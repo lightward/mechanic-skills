@@ -5,7 +5,7 @@
 Basic order checks and tagging:
 
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% assign order = hash %}
   {% assign order["admin_graphql_api_id"] = "gid://shopify/Order/1234567890" %}
   {% assign order["name"] = "#1001" %}
@@ -67,7 +67,7 @@ Basic order checks and tagging:
 Simple location-based order tagging:
 
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% assign order = hash %}
   {% assign order["admin_graphql_api_id"] = "gid://shopify/Order/1234567890" %}
   {% assign order["fulfillmentOrders"] = hash %}
@@ -114,7 +114,7 @@ Simple location-based order tagging:
 Tag orders that contain product bundles:
 
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% assign order = hash %}
   {% assign order["admin_graphql_api_id"] = "gid://shopify/Order/1234567890" %}
   {% assign order["lineItems"] = hash %}
@@ -170,7 +170,7 @@ Tag orders that contain product bundles:
 Expedite processing for VIP or urgent orders:
 
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% assign order = hash %}
   {% assign order["admin_graphql_api_id"] = "gid://shopify/Order/1234567890" %}
   {% assign order["shippingLines"] = array %}
@@ -269,7 +269,7 @@ Expedite processing for VIP or urgent orders:
 Notify when orders require fulfillment from multiple locations:
 
 ```liquid
-{% if event.preview %}
+{% if event.preview and event.data == nil %}
   {% assign order = hash %}
   {% assign order["admin_graphql_api_id"] = "gid://shopify/Order/1234567890" %}
   {% assign order["fulfillmentOrders"] = hash %}

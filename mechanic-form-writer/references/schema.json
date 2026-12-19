@@ -1,0 +1,765 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "mechanic/form"
+    },
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "definition": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 2
+            }
+          ]
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "steps",
+            "questions"
+          ]
+        },
+        "information": {
+          "type": "object",
+          "properties": {
+            "heading": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "text",
+                "metafield"
+              ]
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "owner": {
+              "type": "string",
+              "enum": [
+                "customer",
+                "order"
+              ]
+            },
+            "namespace": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "none",
+                "link",
+                "form"
+              ]
+            },
+            "actionLabel": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "actionUrl": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "heading",
+            "source",
+            "body",
+            "owner",
+            "namespace",
+            "key",
+            "action",
+            "actionLabel",
+            "actionUrl"
+          ],
+          "additionalProperties": false
+        },
+        "visibility": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "match": {
+              "type": "string",
+              "enum": [
+                "all",
+                "any"
+              ]
+            },
+            "rules": {
+              "maxItems": 10,
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/__schema0"
+              }
+            }
+          },
+          "required": [
+            "enabled",
+            "match",
+            "rules"
+          ],
+          "additionalProperties": false
+        },
+        "captureCart": {
+          "type": "boolean"
+        },
+        "destination": {
+          "type": "string",
+          "enum": [
+            "webhook",
+            "cart",
+            "cart_item",
+            "task"
+          ]
+        },
+        "eventTopic": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "surface": {
+          "type": "string",
+          "enum": [
+            "storefront",
+            "pos",
+            "customer_account",
+            "order_status"
+          ]
+        },
+        "presentation": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "inline",
+                "button"
+              ]
+            },
+            "openerStyle": {
+              "type": "string",
+              "enum": [
+                "button",
+                "link"
+              ]
+            },
+            "buttonLabel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": [
+            "mode",
+            "buttonLabel"
+          ],
+          "additionalProperties": false
+        },
+        "steps": {
+          "minItems": 1,
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/__schema7"
+          }
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "submitLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "confirmationLinks": {
+          "maxItems": 3,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/__schema8"
+          }
+        },
+        "confirmation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "fields": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/__schema9"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "name",
+        "title",
+        "description",
+        "submitLabel",
+        "confirmation",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "webhook": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "topic": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "name",
+            "topic"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "definition",
+    "webhook"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/__schema1"
+        },
+        "operator": {
+          "$ref": "#/definitions/__schema2"
+        },
+        "namespace": {
+          "$ref": "#/definitions/__schema3"
+        },
+        "key": {
+          "$ref": "#/definitions/__schema4"
+        },
+        "value": {
+          "$ref": "#/definitions/__schema5"
+        },
+        "label": {
+          "$ref": "#/definitions/__schema6"
+        }
+      },
+      "required": [
+        "type",
+        "operator",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "type": "string",
+      "enum": [
+        "order_fulfillment",
+        "order_age",
+        "customer_state",
+        "customer_tag",
+        "customer_metafield",
+        "order_metafield",
+        "page_type",
+        "product",
+        "collection",
+        "cart_product",
+        "cart_variant",
+        "cart_quantity"
+      ]
+    },
+    "__schema2": {
+      "type": "string",
+      "enum": [
+        "is",
+        "is_not",
+        "at_least",
+        "less_than",
+        "is_true",
+        "is_false",
+        "is_empty",
+        "is_not_empty"
+      ]
+    },
+    "__schema3": {
+      "type": "string"
+    },
+    "__schema4": {
+      "type": "string"
+    },
+    "__schema5": {
+      "type": [
+        "string",
+        "number",
+        "null"
+      ]
+    },
+    "__schema6": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "__schema9": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/__schema10"
+        },
+        "type": {
+          "$ref": "#/definitions/__schema11"
+        },
+        "key": {
+          "$ref": "#/definitions/__schema12"
+        },
+        "label": {
+          "$ref": "#/definitions/__schema13"
+        },
+        "helpText": {
+          "$ref": "#/definitions/__schema14"
+        },
+        "placeholder": {
+          "$ref": "#/definitions/__schema15"
+        },
+        "required": {
+          "$ref": "#/definitions/__schema16"
+        },
+        "prefill": {
+          "$ref": "#/definitions/__schema17"
+        },
+        "catalog": {
+          "$ref": "#/definitions/__schema18"
+        },
+        "validation": {
+          "$ref": "#/definitions/__schema19"
+        },
+        "dynamic": {
+          "$ref": "#/definitions/__schema26"
+        },
+        "choices": {
+          "$ref": "#/definitions/__schema27"
+        },
+        "stepId": {
+          "$ref": "#/definitions/__schema29"
+        },
+        "condition": {
+          "$ref": "#/definitions/__schema30"
+        },
+        "acceptedExtensions": {
+          "$ref": "#/definitions/__schema31"
+        },
+        "maxFileSizeMb": {
+          "$ref": "#/definitions/__schema32"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "key",
+        "label",
+        "helpText",
+        "placeholder",
+        "required",
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "__schema10": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "__schema11": {
+      "type": "string",
+      "enum": [
+        "text",
+        "textarea",
+        "email",
+        "tel",
+        "url",
+        "number",
+        "date",
+        "select",
+        "radio",
+        "checkbox",
+        "heading",
+        "file",
+        "multiselect",
+        "time",
+        "datetime",
+        "address",
+        "rating"
+      ]
+    },
+    "__schema12": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "__schema13": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "__schema14": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "__schema15": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "__schema16": {
+      "type": "boolean"
+    },
+    "__schema17": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "customer"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "metafield"
+            },
+            "namespace": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{3,255}$"
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{2,64}$"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "single_line_text_field",
+                "multi_line_text_field",
+                "boolean",
+                "number_integer",
+                "number_decimal",
+                "date"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "namespace",
+            "key",
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema18": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "products",
+            "variants",
+            "linked"
+          ]
+        },
+        "collectionId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^gid:\\/\\/shopify\\/Collection\\/[1-9]\\d*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collectionTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "availableOnly": {
+          "type": "boolean"
+        },
+        "showPrice": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "collectionId",
+        "collectionTitle",
+        "availableOnly",
+        "showPrice"
+      ],
+      "additionalProperties": false
+    },
+    "__schema19": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "$ref": "#/definitions/__schema20"
+        },
+        "minLength": {
+          "$ref": "#/definitions/__schema22"
+        },
+        "maxLength": {
+          "$ref": "#/definitions/__schema23"
+        },
+        "pattern": {
+          "$ref": "#/definitions/__schema24"
+        },
+        "message": {
+          "$ref": "#/definitions/__schema25"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema20": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "YYMMDD",
+            "YYYYMMDD",
+            "DDMMYYYY",
+            "MMDDYYYY"
+          ]
+        },
+        "start": {
+          "$ref": "#/definitions/__schema21"
+        },
+        "yearStart": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 9900
+        }
+      },
+      "required": [
+        "format",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "__schema21": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "__schema22": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema21"
+        }
+      ]
+    },
+    "__schema23": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema21"
+        }
+      ]
+    },
+    "__schema24": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "__schema25": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "__schema26": {
+      "type": "boolean",
+      "const": true
+    },
+    "__schema27": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/__schema28"
+      }
+    },
+    "__schema28": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "value": {
+          "$ref": "#/definitions/__schema12"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "__schema29": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "__schema30": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "fieldId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "operator": {
+              "type": "string",
+              "enum": [
+                "equals",
+                "not_equals",
+                "contains",
+                "not_empty"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "fieldId",
+            "operator",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema31": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "__schema32": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    }
+  }
+}

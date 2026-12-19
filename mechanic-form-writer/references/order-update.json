@@ -1,0 +1,39 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "surface": "order_status",
+    "destination": "task",
+    "name": "Order update and question",
+    "title": "Ask about an order",
+    "description": "Send our team a question about this order.",
+    "submitLabel": "Send request",
+    "confirmation": "Your request has been received.",
+    "eventTopic": "user/order_update/question",
+    "fields": [
+      {
+        "id": "message",
+        "type": "textarea",
+        "key": "message",
+        "label": "How can we help?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": []
+      }
+    ],
+    "information": {
+      "heading": "An update about your order",
+      "source": "metafield",
+      "body": "",
+      "owner": "order",
+      "namespace": "custom",
+      "key": "mechanic_customer_update",
+      "action": "form",
+      "actionLabel": "Ask about this order",
+      "actionUrl": ""
+    }
+  },
+  "webhook": null
+}

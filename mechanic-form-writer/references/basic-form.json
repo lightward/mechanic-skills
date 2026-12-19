@@ -1,0 +1,54 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Basic form",
+    "title": "Send us a message",
+    "description": "Tell us how we can help.",
+    "submitLabel": "Send message",
+    "confirmation": "Thanks! Your message has been submitted.",
+    "steps": [
+      {
+        "id": "details",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "name",
+        "type": "text",
+        "key": "name",
+        "label": "Your name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details"
+      },
+      {
+        "id": "message",
+        "type": "textarea",
+        "key": "message",
+        "label": "Your message",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details"
+      }
+    ]
+  },
+  "webhook": null
+}

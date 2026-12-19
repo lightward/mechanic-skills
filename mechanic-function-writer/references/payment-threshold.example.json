@@ -1,0 +1,229 @@
+{
+  "format": "mechanic/function",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "sampleCatalog": "example",
+    "name": "Hide cash on delivery above $150",
+    "collection": "All collections",
+    "excludeSubscriptions": false,
+    "match": "all",
+    "conditions": [
+      {
+        "type": "subtotal",
+        "compare": "gt",
+        "value": 150
+      }
+    ],
+    "action": {
+      "family": "payment",
+      "customization": {
+        "operation": "hide",
+        "target": "Cash on delivery"
+      }
+    },
+    "testCarts": [
+      {
+        "name": "$149.99",
+        "cart": {
+          "member": false,
+          "currency": "USD",
+          "quantities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "extraItems": [
+            {
+              "variant": "Sample chair",
+              "collection": "Furniture",
+              "cents": 14999,
+              "tags": [],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false
+            }
+          ],
+          "options": {
+            "payment": [
+              "Credit card",
+              "Bank deposit",
+              "Cash on delivery"
+            ]
+          }
+        },
+        "expected": {
+          "family": "payment",
+          "options": [
+            "Credit card",
+            "Bank deposit",
+            "Cash on delivery"
+          ]
+        }
+      },
+      {
+        "name": "$150.00",
+        "cart": {
+          "member": false,
+          "currency": "USD",
+          "quantities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "extraItems": [
+            {
+              "variant": "Sample chair",
+              "collection": "Furniture",
+              "cents": 15000,
+              "tags": [],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false
+            }
+          ],
+          "options": {
+            "payment": [
+              "Credit card",
+              "Bank deposit",
+              "Cash on delivery"
+            ]
+          }
+        },
+        "expected": {
+          "family": "payment",
+          "options": [
+            "Credit card",
+            "Bank deposit",
+            "Cash on delivery"
+          ]
+        }
+      },
+      {
+        "name": "$150.01",
+        "cart": {
+          "member": false,
+          "currency": "USD",
+          "quantities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "extraItems": [
+            {
+              "variant": "Sample chair",
+              "collection": "Furniture",
+              "cents": 15001,
+              "tags": [],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false
+            }
+          ],
+          "options": {
+            "payment": [
+              "Credit card",
+              "Bank deposit",
+              "Cash on delivery"
+            ]
+          }
+        },
+        "expected": {
+          "family": "payment",
+          "options": [
+            "Credit card",
+            "Bank deposit"
+          ]
+        }
+      },
+      {
+        "name": "$175.00",
+        "cart": {
+          "member": false,
+          "currency": "USD",
+          "quantities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "extraItems": [
+            {
+              "variant": "Sample chair",
+              "collection": "Furniture",
+              "cents": 17500,
+              "tags": [],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false
+            }
+          ],
+          "options": {
+            "payment": [
+              "Credit card",
+              "Bank deposit",
+              "Cash on delivery"
+            ]
+          }
+        },
+        "expected": {
+          "family": "payment",
+          "options": [
+            "Credit card",
+            "Bank deposit"
+          ]
+        }
+      },
+      {
+        "name": "$175.00 without COD",
+        "cart": {
+          "member": false,
+          "currency": "USD",
+          "quantities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "extraItems": [
+            {
+              "variant": "Sample chair",
+              "collection": "Furniture",
+              "cents": 17500,
+              "tags": [],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false
+            }
+          ],
+          "options": {
+            "payment": [
+              "Credit card",
+              "Bank deposit"
+            ]
+          }
+        },
+        "expected": {
+          "family": "payment",
+          "options": [
+            "Credit card",
+            "Bank deposit"
+          ]
+        }
+      }
+    ]
+  }
+}

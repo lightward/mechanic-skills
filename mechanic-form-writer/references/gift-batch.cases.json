@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Leap day",
+    "answers": {
+      "item": "gid://shopify/ProductVariant/101",
+      "code": "240229-05"
+    },
+    "expected": {
+      "errors": []
+    }
+  },
+  {
+    "name": "Non-leap year",
+    "answers": {
+      "item": "gid://shopify/ProductVariant/101",
+      "code": "230229-05"
+    },
+    "expected": {
+      "errors": [
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "Impossible month",
+    "answers": {
+      "item": "gid://shopify/ProductVariant/101",
+      "code": "241301-00"
+    },
+    "expected": {
+      "errors": [
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "Wrong batch length",
+    "answers": {
+      "item": "gid://shopify/ProductVariant/101",
+      "code": "240229-5"
+    },
+    "expected": {
+      "errors": [
+        "code"
+      ]
+    }
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "surface": "customer_account",
+    "destination": "task",
+    "name": "Request a business account",
+    "title": "Request a business account",
+    "description": "Tell us about your business. Our team will review your request and get back to you.",
+    "submitLabel": "Send request",
+    "confirmation": "Your request has been received. Our team will review it.",
+    "eventTopic": "user/customer_account/business_request",
+    "fields": [
+      {
+        "id": "business_name",
+        "type": "text",
+        "key": "business_name",
+        "label": "Business name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": []
+      },
+      {
+        "id": "website",
+        "type": "text",
+        "key": "website",
+        "label": "Website",
+        "helpText": "",
+        "placeholder": "",
+        "required": false,
+        "choices": []
+      },
+      {
+        "id": "message",
+        "type": "textarea",
+        "key": "message",
+        "label": "What would you like to buy?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": []
+      }
+    ]
+  },
+  "webhook": null
+}

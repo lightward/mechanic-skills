@@ -1,0 +1,152 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Customization request",
+    "title": "Make it your own",
+    "description": "Tell us how you would like to customize your product.",
+    "submitLabel": "Send customization request",
+    "confirmation": "Thanks! Your request has been submitted.",
+    "steps": [
+      {
+        "id": "customization",
+        "title": "Your customization"
+      },
+      {
+        "id": "contact",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "product",
+        "type": "text",
+        "key": "product",
+        "label": "Which product would you like to customize?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "customization"
+      },
+      {
+        "id": "customization_type",
+        "type": "radio",
+        "key": "customization_type",
+        "label": "What would you like to add?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [
+          {
+            "id": "text",
+            "value": "text",
+            "label": "Text"
+          },
+          {
+            "id": "artwork",
+            "value": "artwork",
+            "label": "Artwork or a logo"
+          },
+          {
+            "id": "other",
+            "value": "other",
+            "label": "Something else"
+          }
+        ],
+        "stepId": "customization"
+      },
+      {
+        "id": "wording",
+        "type": "text",
+        "key": "wording",
+        "label": "Your text",
+        "helpText": "Enter the wording exactly as you would like it to appear.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "customization",
+        "condition": {
+          "fieldId": "customization_type",
+          "operator": "equals",
+          "value": "text"
+        }
+      },
+      {
+        "id": "artwork",
+        "type": "file",
+        "key": "artwork",
+        "label": "Artwork or logo",
+        "helpText": "Optional. You can also describe your idea below.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "customization",
+        "condition": {
+          "fieldId": "customization_type",
+          "operator": "equals",
+          "value": "artwork"
+        },
+        "acceptedExtensions": ".jpg, .jpeg, .png, .pdf",
+        "maxFileSizeMb": 3
+      },
+      {
+        "id": "details",
+        "type": "textarea",
+        "key": "details",
+        "label": "Tell us about your idea",
+        "helpText": "",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "customization"
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "key": "name",
+        "label": "Your name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "phone",
+        "type": "tel",
+        "key": "phone",
+        "label": "Phone number",
+        "helpText": "Optional. Include this if you would prefer a call.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "order_number",
+        "type": "text",
+        "key": "order_number",
+        "label": "Order number",
+        "helpText": "Optional. Include this if you have already placed an order.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "contact"
+      }
+    ]
+  },
+  "webhook": null
+}

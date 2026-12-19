@@ -1,0 +1,147 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Service or repair request",
+    "title": "Request a service or repair",
+    "description": "Tell us what you need help with. We will review your request before confirming any arrangements.",
+    "submitLabel": "Send service request",
+    "confirmation": "Thanks! Your request has been submitted.",
+    "steps": [
+      {
+        "id": "request",
+        "title": "Your request"
+      },
+      {
+        "id": "contact",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "service_type",
+        "type": "select",
+        "key": "service_type",
+        "label": "What do you need?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [
+          {
+            "id": "repair",
+            "value": "repair",
+            "label": "Repair"
+          },
+          {
+            "id": "maintenance",
+            "value": "maintenance",
+            "label": "Maintenance"
+          },
+          {
+            "id": "other",
+            "value": "other",
+            "label": "Something else"
+          }
+        ],
+        "stepId": "request"
+      },
+      {
+        "id": "item",
+        "type": "text",
+        "key": "item",
+        "label": "Product or item",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "request"
+      },
+      {
+        "id": "serial_number",
+        "type": "text",
+        "key": "serial_number",
+        "label": "Serial number",
+        "helpText": "",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "request",
+        "condition": {
+          "fieldId": "service_type",
+          "operator": "equals",
+          "value": "repair"
+        }
+      },
+      {
+        "id": "details",
+        "type": "textarea",
+        "key": "details",
+        "label": "How can we help?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "request"
+      },
+      {
+        "id": "attachment",
+        "type": "file",
+        "key": "attachment",
+        "label": "Photo or supporting document",
+        "helpText": "Optional. Include anything that helps explain your request.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "request",
+        "acceptedExtensions": ".jpg, .jpeg, .png, .pdf",
+        "maxFileSizeMb": 3
+      },
+      {
+        "id": "name",
+        "type": "text",
+        "key": "name",
+        "label": "Your name",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "phone",
+        "type": "tel",
+        "key": "phone",
+        "label": "Phone number",
+        "helpText": "Optional. Include this if you would prefer a call.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "contact"
+      },
+      {
+        "id": "preferred_date",
+        "type": "date",
+        "key": "preferred_date",
+        "label": "Preferred date",
+        "helpText": "Optional. This is a preference, not a confirmed appointment.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "contact"
+      }
+    ]
+  },
+  "webhook": null
+}

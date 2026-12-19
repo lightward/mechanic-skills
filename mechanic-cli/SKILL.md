@@ -1,28 +1,54 @@
 ---
 name: mechanic-cli
+metadata:
+  version: "1.0.0"
 description: >
   Use this skill whenever the user is working with the Mechanic CLI, a Mechanic task repo,
-  Function draft files and saved cart previews, local task development, task sync, task preview, task publish, API tokens,
+  portable Form definitions, Form test cases, Function drafts and saved cart previews, local task development, task sync, task preview, task publish, API tokens,
   bundled/unbundled task helper directories, or commands like mechanic init, mechanic doctor,
   mechanic shop status, mechanic tasks list, mechanic tasks open, mechanic tasks pull,
   mechanic tasks status, mechanic tasks preview, mechanic tasks diff, mechanic tasks publish,
   mechanic tasks bundle, mechanic tasks unbundle, or mechanic github init.
-  Use it for task sync and Function draft management in Mechanic CLI projects. For writing or debugging
+  Use for task sync, Form checks, Function draft management and separate staging activation or deactivation. For writing or debugging
   the Liquid task logic itself, use the mechanic-task-writer skill first, then return to this
   skill to preview, diff, and publish.
 ---
 
 # Mechanic CLI
 
-Use the Function workflow below for cart and checkout rules. Use the task workflow for Liquid tasks and their helper directories.
+Choose the writer for the work. Use `mechanic-task-writer` for Liquid event handlers, `mechanic-form-writer` for Forms and `mechanic-function-writer` for cart and checkout rules. Use the CLI for checks, review and authorized changes.
+
+## Shop access and review
+
+CLI 0.3.0 and MCP 0.2.0 introduced optional production summaries. For a user-supplied exact name, use `mechanic ai access --json` or MCP `get_automation_access` first, then `mechanic ai access --kind task --name "Example" --json` or `inspect_shop_automation`. The owner controls this separately per shop under **Settings → General → Ask Mechanic**. A summary describes structure only. Never reconstruct an export from it or use broader token access to bypass a denial. Ordinary token permissions are independent. Use an authorized export for edits.
+
+The reviewed creation and activation tools are separately gated on staging. On production, use the builder for human review. Existing authorized CLI sync and Function commands have their own effects and permissions. Never switch to them to work around a rejected review.
+
+See [production automation summaries](references/automation-summaries.md) for safe setup and examples for all three kinds.
+
+## Shared writing guides and draft creation
+
+Check the installed subcommand's help first. In builds with the shared writers, use `mechanic tasks guide --section core`, `mechanic forms guide` and `mechanic functions guide` offline. Add `--json` to inspect the version and digest. Compare these across clients if instructions differ. Keep examples synthetic and preserve the checks when repairing a definition.
+
+For Forms use `mechanic forms validate <file>` and `mechanic forms preview <file> --cases <file>`. Keep answers and expectations separate from the portable Form. Review each result even when the file imports successfully.
+
+For a staging request to create a new unpublished Form or inactive Function, follow [reviewed builder creation](references/reviewed-builder-creation.md). Use the reviewed commands only. If unavailable, leave the work local. The ordinary linked Function workflow below is separate.
 
 Use user-facing language around `publish`, not `push`, unless you are referring to Git.
+
+## Live changes on staging
+
+After saving, stop. Only on a separate request to turn a saved resource on or off, follow [reviewed live changes](references/reviewed-live-changes.md) for Tasks, Forms and Functions in Ask Mechanic, CLI or MCP. Verify the shop and exact resource. Explain the warnings and let a person confirm the specific version and action. Use only the reviewed staging command. No ordinary publication fallback, automatic approval or retry.
 
 ## Function drafts
 
 Use `mechanic-function-writer` when designing a checkout rule. A Function file is a portable JSON definition. Use `mechanic functions validate <file>` and `mechanic functions preview <file>` offline. In a connected project, list drafts, pull one by ID, compare the file with `mechanic functions diff <file>`, and use `mechanic functions save-draft <file>` to save it to that shop. Use `mechanic functions open <file>` to review the saved rule, select shop resources, approve permissions, or publish. A linked Function file keeps its connection by shop, API host, and project-relative path. Pull the existing draft before editing it on a new machine, and keep using its linked file. Running `save-draft` on an unlinked file creates a draft. The Function commands require CLI 0.2.0 or later. Check `mechanic functions --help` for availability.
 
-When checking a proposed edit against the shop, use `mechanic functions preview <file> --shop` and `mechanic functions validate <file> --shop`. For a request to publish an already-saved Function on a shop enabled for CLI publishing, review the preview and `mechanic functions publish <file> --dry-run`. An explicit publication request authorizes `mechanic functions publish <file>`. Retry an interrupted publication from the same file and project to reuse the request ID.
+When checking a proposed edit against the shop, use `mechanic functions preview <file> --shop` and `mechanic functions validate <file> --shop`. Outside the staging activation pilot, for an explicit request to publish a linked Function on a shop enabled for ordinary CLI publishing, review the preview and `mechanic functions publish <file> --dry-run`. The ordinary linked-file command is `mechanic functions publish <file>`. If its result is uncertain, inspect the shop before asking the person how to proceed.
+
+## Reviewed task authoring on staging
+
+When the user requests the staging pilot, read [the staging workflow](references/stateless-task-authoring.md) before using Ask Mechanic, the CLI or MCP. Send the complete task and synthetic examples on each preview. Check the shop and target, preserve every expectation during repairs and leave confirmation to the person. Keep the review token out of chat. If the pilot is unavailable, stop before saving.
 
 ## Task workflow
 
@@ -144,8 +170,9 @@ Preview reports sample event results, action failures, validation errors, and Sh
 permissions detected by the previewed code paths. Missing Shopify permissions cannot be
 approved through the API; they are approved in Mechanic after the task is published or enabled.
 
-Preview may use real shop event samples selected by Mechanic. Do not paste verbose or JSON
-preview output into public places without checking for shop data first.
+CLI previews use supplied events or topic samples. The editor can also use shop events.
+Keep verbose and JSON output private. Check every expected outcome, including cases where
+the task should do nothing. A failed check can occur with zero failed runs.
 
 ## Shop Status
 
@@ -176,7 +203,7 @@ Use `mechanic shop status --json` for agents, dashboards, or scripts.
   only after the user confirms the direction: `mechanic tasks pull <remote-task-id> --force`
   keeps the current Mechanic version, and `mechanic tasks publish <task> --force` keeps the
   local file. Run a publish dry-run before force-publishing when possible.
-- New tasks created by publish are disabled; tell the user to review and enable them in Mechanic.
+- New tasks created by publish are disabled. Leave them disabled unless the user separately requests activation.
 - Publishing local task JSON does not enable or disable existing tasks.
 - Repo-wide `mechanic tasks status` checks remote state only for small projects. In large repos,
   it skips remote checks by design; use `mechanic tasks status <task>` for one task.

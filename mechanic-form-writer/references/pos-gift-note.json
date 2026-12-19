@@ -1,0 +1,27 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "surface": "pos",
+    "destination": "cart",
+    "name": "Add a gift note",
+    "title": "Add a gift note",
+    "description": "Save a short gift note for your team to include with this sale.",
+    "submitLabel": "Save to cart",
+    "confirmation": "Saved to cart",
+    "fields": [
+      {
+        "id": "gift_message",
+        "type": "text",
+        "key": "gift_message",
+        "label": "Gift message",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": []
+      }
+    ]
+  },
+  "webhook": null
+}

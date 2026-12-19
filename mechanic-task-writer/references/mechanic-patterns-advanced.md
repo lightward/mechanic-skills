@@ -93,7 +93,7 @@ Provide on-demand reports using `mechanic/user/trigger`.
 ```liquid
 {% assign previous_midnight = "now" | date: "%Y-%m-%dT00:00:00%z" %}
 
-{% if event.topic == "mechanic/user/trigger" or event.preview %}
+{% if event.topic == "mechanic/user/trigger" %}
   {% comment %} Query for today's orders {% endcomment %}
   {% capture query %}
     query {
@@ -624,136 +624,19 @@ Choose between delayed subscriptions and batch processing.
 **Pros**: Simple, automatic scheduling
 **Cons**: Events pile up, can't cancel if task disabled
 
-### Approach 2: Daily Batch (Recommended)
+### Approach 2: Daily batch
 
-```liquid
-{% if event.topic == "mechanic/scheduler/daily" or event.preview %}
-  {% assign seven_days_ago = "now" | date: "%s", advance: -7, unit: "days" %}
-  {% assign seven_days_ago_date = seven_days_ago | date: "%Y-%m-%d" %}
+Subscribe to `mechanic/scheduler/daily`. Select a bounded date window in the shop’s time zone and page through all matching orders. Keep a record of completed notifications if the window can overlap a previous run. Skip missing recipients.
 
-  {% capture query %}
-    query {
-      orders(
-        first: 250
-        query: "created_at:{{ seven_days_ago_date }}"
-      ) {
-        nodes {
-          id
-          email
-          name
-        }
-      }
-    }
-  {% endcapture %}
-
-  {% assign result = query | shopify %}
-
-  {% if event.preview %}
-    {% assign result_json %}
-      {
-        "data": {
-          "orders": {
-            "nodes": [
-              {
-                "id": "gid://shopify/Order/1234567890",
-                "email": "customer@example.com",
-                "name": "#1001"
-              }
-            ]
-          }
-        }
-      }
-    {% endassign %}
-    {% assign result = result_json | parse_json %}
-    {% log message: "[PREVIEW] Would process {{ result.data.orders.nodes.size }} orders for batch email" %}
-  {% endif %}
-
-  {% for order in result.data.orders.nodes %}
-    {% if event.preview %}
-      {% log
-        message: "[PREVIEW] Email would be sent",
-        to: order.email,
-        order_name: order.name
-      %}
-    {% else %}
-      {% action "email" %}
-        {
-          "to": {{ order.email | json }},
-          "subject": "Thanks for your order {{ order.name }}"
-        }
-      {% endaction %}
-    {% endif %}
-  {% endfor %}
-{% endif %}
-```
-
-**Pros**:
-- Can disable task anytime
-- Processes all eligible orders in batch
-- No queued events to worry about
-- Immediately active when enabled
-
-**Cons**: Slightly more complex code
+Use the [pagination and email patterns](verified-task-patterns.md). In preview, stub the external read so the sample results include both an eligible order and a missing recipient. Keep the email action in the normal code path. Check the recipient and subject as well as the number of emails. Include a case with no eligible orders.
 
 ---
 
 ## Pattern: Progressive State Management
 
-Track multi-stage workflows with action meta.
+Use the [two-pass pattern](verified-task-patterns.md#two-pass-pattern-mechanicactionsperform) to handle an initial event and a subsequent `mechanic/actions/perform` callback. Subscribe to both topics.
 
-### Implementation
-
-```liquid
-{% if event.topic == "shopify/orders/create" or event.preview %}
-  {% comment %} Stage 1: Initiate workflow {% endcomment %}
-  {% assign meta = hash %}
-  {% assign meta["stage"] = "initiated" %}
-  {% assign meta["order_id"] = order.id %}
-
-  {% if event.preview %}
-    {% log
-      message: "[PREVIEW] Verification request would be initiated",
-      order_id: order.id
-    %}
-  {% else %}
-    {% action "http", __meta: meta %}
-      {
-        "method": "post",
-        "url": "https://api.example.com/verify",
-        "body": {{ order | json }}
-      }
-    {% endaction %}
-  {% endif %}
-
-{% elsif event.topic == "mechanic/actions/perform" %}
-  {% if action.type == "http" and action.meta.stage == "initiated" %}
-    {% comment %} Stage 2: Process response {% endcomment %}
-    {% if action.run.ok %}
-      {% assign verification_result = action.run.response.body | parse_json %}
-
-      {% if verification_result.approved %}
-        {% comment %} Stage 3: Finalize {% endcomment %}
-        {% action "shopify", __perform_event: false %}
-          mutation {
-            tagsAdd(
-              id: {{ action.meta.order_id | json }}
-              tags: ["verified"]
-            ) {
-              userErrors { field message }
-            }
-          }
-        {% endaction %}
-      {% endif %}
-    {% endif %}
-  {% endif %}
-{% endif %}
-```
-
-### Key Techniques
-
-- Use `action.meta` to pass state between stages
-- Check `action.type` and `action.meta.stage` to route logic
-- Subscribe to `mechanic/actions/perform` to handle action results
+Route by the actual topic, even during preview. Pass only the identifiers and context required by the next stage in action metadata. Before the follow-up action, check the action type, metadata, run status and application-level errors. Use supplied callback data unchanged. Test a successful callback, a failure and an unrelated callback separately. The initial event must never repeat when the callback arrives.
 
 ---
 

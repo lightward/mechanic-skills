@@ -1,0 +1,28 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "surface": "pos",
+    "destination": "task",
+    "name": "Request a customer follow-up",
+    "title": "Request a customer follow-up",
+    "description": "Send this customer to your team, with an optional note about what they need.",
+    "submitLabel": "Request follow-up",
+    "confirmation": "Request received. Subscribed tasks run in the background.",
+    "fields": [
+      {
+        "id": "note",
+        "type": "text",
+        "key": "note",
+        "label": "Anything your team should know?",
+        "helpText": "Optional. Keep it short.",
+        "placeholder": "e.g. Call tomorrow about a repair",
+        "required": false,
+        "choices": []
+      }
+    ],
+    "eventTopic": "user/pos/customer_follow_up"
+  },
+  "webhook": null
+}

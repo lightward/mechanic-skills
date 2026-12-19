@@ -1,0 +1,106 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "name": "Sample request",
+    "title": "Request a sample",
+    "description": "Choose a sample to see an estimate. Sending a request won’t place an order.",
+    "submitLabel": "Request samples",
+    "confirmation": "Thanks! We received your sample request.",
+    "steps": [
+      {
+        "id": "details",
+        "title": "Your details"
+      }
+    ],
+    "fields": [
+      {
+        "id": "variant_id",
+        "type": "select",
+        "key": "variant_id",
+        "label": "Product",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details",
+        "catalog": {
+          "collectionId": null,
+          "collectionTitle": "Choose a collection",
+          "mode": "linked",
+          "availableOnly": true,
+          "showPrice": true
+        }
+      },
+      {
+        "id": "quantity",
+        "type": "radio",
+        "key": "quantity",
+        "label": "How many samples?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [
+          {
+            "id": "one",
+            "value": "one",
+            "label": "1 sample"
+          },
+          {
+            "id": "two",
+            "value": "two",
+            "label": "2 samples"
+          }
+        ],
+        "stepId": "details"
+      },
+      {
+        "id": "estimate_one",
+        "type": "heading",
+        "key": "estimate_one",
+        "label": "Estimated subtotal {{ variant_id.price }}",
+        "helpText": "{{ variant_id.label }} × 1 before shipping and taxes.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "details",
+        "dynamic": true,
+        "condition": {
+          "fieldId": "quantity",
+          "operator": "equals",
+          "value": "one"
+        }
+      },
+      {
+        "id": "estimate_two",
+        "type": "heading",
+        "key": "estimate_two",
+        "label": "Estimated subtotal {{ variant_id.price * 2 }}",
+        "helpText": "{{ variant_id.label }} × 2 before shipping and taxes.",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "stepId": "details",
+        "dynamic": true,
+        "condition": {
+          "fieldId": "quantity",
+          "operator": "equals",
+          "value": "two"
+        }
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "key": "email",
+        "label": "Email address",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "stepId": "details"
+      }
+    ]
+  },
+  "webhook": null
+}

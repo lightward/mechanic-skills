@@ -1,0 +1,88 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 2,
+    "surface": "pos",
+    "destination": "task",
+    "name": "Manufacturing stage",
+    "title": "Report a manufacturing stage",
+    "description": "Confirm the order belongs to this customer.",
+    "submitLabel": "Send update",
+    "confirmation": "Update submitted for review.",
+    "fields": [
+      {
+        "id": "order",
+        "key": "order_name",
+        "type": "text",
+        "label": "Order number",
+        "helpText": "",
+        "placeholder": "#1001",
+        "required": true,
+        "choices": [],
+        "stepId": "manufacturing"
+      },
+      {
+        "id": "stage",
+        "key": "manufacturing_stage",
+        "type": "select",
+        "label": "Manufacturing stage",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [
+          {
+            "id": "choice_cutting",
+            "value": "cutting",
+            "label": "Cutting"
+          },
+          {
+            "id": "choice_assembly",
+            "value": "assembly",
+            "label": "Assembly"
+          },
+          {
+            "id": "choice_finishing",
+            "value": "finishing",
+            "label": "Finishing"
+          },
+          {
+            "id": "choice_ready",
+            "value": "ready",
+            "label": "Ready"
+          },
+          {
+            "id": "choice_exception",
+            "value": "exception",
+            "label": "Exception"
+          }
+        ],
+        "stepId": "manufacturing"
+      },
+      {
+        "id": "note",
+        "key": "exception_note",
+        "type": "text",
+        "label": "What went wrong?",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "condition": {
+          "fieldId": "stage",
+          "operator": "equals",
+          "value": "exception"
+        },
+        "stepId": "manufacturing"
+      }
+    ],
+    "eventTopic": "user/workshop/stage_changed",
+    "steps": [
+      {
+        "id": "manufacturing",
+        "title": "Manufacturing stage"
+      }
+    ]
+  },
+  "webhook": null
+}
