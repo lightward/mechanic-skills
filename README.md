@@ -13,6 +13,10 @@ These skills work with any coding agent that supports the [Agent Skills](https:/
 | [mechanic-form-writer](mechanic-form-writer/SKILL.md) | Write a portable Form and check synthetic answers, conditional fields and submitted keys. |
 | [mechanic-function-writer](mechanic-function-writer/SKILL.md) | Write a discount, bundle, checkout validation, delivery or payment rule and test it with sample carts. |
 
+## Choose the right access
+
+Use [owner-approved summaries](mechanic-cli/references/automation-summaries.md) for a named automation. The opt-in controls these read-only tools separately from the permissions of an ordinary shop token. Keep production lookups separate from staging reviews. For [product and variant metafields, batch dates and inline links](mechanic-form-writer/references/gift-batch.json), use CLI 0.3.1+ or MCP 0.2.1+.
+
 ## Local authoring checks
 
 Use matching builds for the staging pilot. Read the [Task review](mechanic-cli/references/stateless-task-authoring.md) and [Form and Function review](mechanic-cli/references/reviewed-builder-creation.md) instructions first. Staging saves require human confirmation. A separate, optional [live change review](mechanic-cli/references/reviewed-live-changes.md) covers enabling and disabling Tasks, publishing and unpublishing Forms, and activating and deactivating Functions. Each action needs fresh confirmation and can affect a real shop. Installing the released skills does not enable shop access or activate an assistant.
@@ -82,3 +86,19 @@ Mechanic has a public MCP server that provides access to the task library and do
 ## License
 
 MIT
+
+## Maintaining the authoring contract
+
+A change to a builder, a Task preview rule, a guide or a reference needs review across clients. The public lock records SHA-256 fingerprints only. Each repository checks its own sources and generated files against the same pinned skills commit. UI CI also rebuilds the API guides and both engines from its own source. Package checks run against an offline installation of the archive. A scheduled comparison with the public default branch detects clients left behind after a skills update.
+
+For a coordinated change, use the intended release revisions in sibling checkouts. Verify the Forms features in the release before updating the lock. In a local fish terminal from mechanic-skills, regenerate the outputs, run the cross-client checks above and then record the reviewed result.
+
+```fish
+node scripts/sync-task-writer.mjs ../mechanic-api ../mechanic-cli ../mechanic-mcp
+node ../mechanic-ui/utils/syncPortableWriters.mjs . ../mechanic-api ../mechanic-cli ../mechanic-mcp
+node scripts/check-portable-writers.mjs ../mechanic-ui ../mechanic-api ../mechanic-cli ../mechanic-mcp
+node scripts/verify-authoring.mjs --record ../mechanic-ui ../mechanic-api ../mechanic-cli ../mechanic-mcp
+node --test scripts/*.test.mjs
+```
+
+Review the changed fingerprints with the source diffs. Pin the resulting skills commit in each companion authoring workflow. If a client fails, fix the source or regenerate from the reviewed release before publishing. Never pull live shop data for these tests.

@@ -1,7 +1,7 @@
 ---
 name: mechanic-function-writer
 metadata:
-  version: "1.0.0-rc.1"
+  version: "1.0.0"
 description: Author, edit and test portable Mechanic Function JSON for discounts, cart and checkout validation, bundles, delivery options and payment methods. Use for a rule a merchant will review in the Mechanic Functions builder. Use mechanic-task-writer for event-driven Liquid tasks.
 ---
 
@@ -40,6 +40,14 @@ A saved Function appears under each required permission in **Settings → Permis
 With a CLI version that includes Functions, run `mechanic functions validate <file>` and `mechanic functions preview <file>`. If only the builder is available, use **Import function** for a new rule or **View definition → Review changes** for an edit. Inspect the saved carts and apply the edits to the draft. Check each cart’s status and expected outcome. “Inputs only” means the cart has no expectation. When an expected outcome is pending or estimated, report what still needs to be checked in Shopify. Add an expected result for any behavior the merchant wants to verify and describe any remaining checkout checks. Report which results you actually checked. The merchant can review shop selections, Shopify permissions and publication in Mechanic.
 
 Before changing the rule, decide what should happen for matching and nonmatching carts. Include the exact threshold, exclusions and any guest or missing-data case the request depends on. Keep existing cart expectations fixed when repairing a mismatch. Use `validate_function_definition` with the complete portable JSON string when available. Report changed, pending, estimated and inputs-only carts separately. A local pass does not establish permissions, activation or a live checkout result. Never publish from an authoring request.
+
+## Shop access and review
+
+CLI 0.3.0 and MCP 0.2.0 introduced optional production summaries. For a user-supplied exact name, use `mechanic ai access --json` or MCP `get_automation_access` first, then `mechanic ai access --kind function --name "Example" --json` or `inspect_shop_automation`. The owner controls this separately per shop under **Settings → General → Ask Mechanic**. A summary describes structure only. Never reconstruct an export from it or use broader token access to bypass a denial. Ordinary token permissions are independent. Use an authorized export for edits.
+
+The reviewed creation and activation tools are separately gated on staging. On production, use the builder for human review. Existing authorized CLI sync and Function commands have their own effects and permissions. Never switch to them to work around a rejected review.
+
+For a customer variant allowance, test two lines for the same variant against one remaining unit, a guest and a missing map. Keep the expected discounted quantity fixed while repairing the draft. A customer segment decides eligibility independently of where the percentage or allowance comes from.
 
 ## Reviewed creation on staging
 

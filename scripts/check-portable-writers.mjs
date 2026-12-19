@@ -69,10 +69,11 @@ try {
       env: {},
     }),
   );
-  for (const kind of ['form', 'function']) {
+  for (const family of ['manufacturing-stage', 'gift-batch', 'payment']) {
+    const kind = family === 'payment' ? 'function' : 'form';
     const dir = join(skills, 'mechanic-' + kind + '-writer', 'references');
     const form = kind === 'form';
-    const family = form ? 'manufacturing-stage' : 'payment';
+    const gift = family === 'gift-batch';
     const name = 'get_' + kind + '_writing_guide';
     assert.equal(
       await builderTool(
@@ -96,17 +97,15 @@ try {
     );
     console.log(kind, guide.version, guide.sha256);
     const sample = read(
-      join(
-        dir,
-        form ? 'manufacturing-stage.json' : 'payment-threshold.example.json',
-      ),
+      join(dir, form ? family + '.json' : 'payment-threshold.example.json'),
     );
-    const cases = join(dir, 'manufacturing-stage.cases.json');
+    const cases = join(dir, family + '.cases.json');
     const tool = 'validate_' + kind + '_definition';
     const rows = form ? 'cases' : 'carts';
     for (const broken of [false, true]) {
       const source = structuredClone(sample);
-      if (broken && form)
+      if (broken && gift) delete source.definition.fields[2].validation.date;
+      else if (broken && form)
         source.definition.fields.find((f) => f.id === 'note').required = false;
       if (broken && !form) source.definition.conditions[0].compare = 'gte';
       const json = JSON.stringify(source);
@@ -129,16 +128,18 @@ try {
       const checks = status(ask.output[rows]);
       assert.deepEqual(status(remote[rows]), checks);
       assert.deepEqual(status(form ? local.cases : local), checks);
-      assert.equal(checks.length, form ? 7 : 5);
+      assert.equal(checks.length, gift ? 4 : form ? 7 : 5);
       const changes = checks
         .filter((row) => row[1] === 'Changed')
         .map((row) => row[0]);
       assert.deepEqual(
         changes,
         broken
-          ? form
-            ? ['Exception requires a note', 'Blank exception note']
-            : ['$150.00']
+          ? gift
+            ? ['Non-leap year', 'Impossible month']
+            : form
+              ? ['Exception requires a note', 'Blank exception note']
+              : ['$150.00']
           : [],
       );
       if (!broken)

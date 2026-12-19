@@ -373,6 +373,11 @@
           "minLength": 1,
           "maxLength": 80
         },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
         "url": {
           "type": "string",
           "maxLength": 500
@@ -418,22 +423,22 @@
           "$ref": "#/definitions/__schema19"
         },
         "dynamic": {
-          "$ref": "#/definitions/__schema25"
-        },
-        "choices": {
           "$ref": "#/definitions/__schema26"
         },
-        "stepId": {
-          "$ref": "#/definitions/__schema28"
+        "choices": {
+          "$ref": "#/definitions/__schema27"
         },
-        "condition": {
+        "stepId": {
           "$ref": "#/definitions/__schema29"
         },
-        "acceptedExtensions": {
+        "condition": {
           "$ref": "#/definitions/__schema30"
         },
-        "maxFileSizeMb": {
+        "acceptedExtensions": {
           "$ref": "#/definitions/__schema31"
+        },
+        "maxFileSizeMb": {
+          "$ref": "#/definitions/__schema32"
         }
       },
       "required": [
@@ -597,27 +602,50 @@
     "__schema19": {
       "type": "object",
       "properties": {
-        "minLength": {
+        "date": {
           "$ref": "#/definitions/__schema20"
         },
-        "maxLength": {
+        "minLength": {
           "$ref": "#/definitions/__schema22"
         },
-        "pattern": {
+        "maxLength": {
           "$ref": "#/definitions/__schema23"
         },
-        "message": {
+        "pattern": {
           "$ref": "#/definitions/__schema24"
+        },
+        "message": {
+          "$ref": "#/definitions/__schema25"
         }
       },
       "additionalProperties": false
     },
     "__schema20": {
-      "allOf": [
-        {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "YYMMDD",
+            "YYYYMMDD",
+            "DDMMYYYY",
+            "MMDDYYYY"
+          ]
+        },
+        "start": {
           "$ref": "#/definitions/__schema21"
+        },
+        "yearStart": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 9900
         }
-      ]
+      },
+      "required": [
+        "format",
+        "start"
+      ],
+      "additionalProperties": false
     },
     "__schema21": {
       "type": "integer",
@@ -632,27 +660,34 @@
       ]
     },
     "__schema23": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 120
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema21"
+        }
+      ]
     },
     "__schema24": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 200
+      "maxLength": 120
     },
     "__schema25": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "__schema26": {
       "type": "boolean",
       "const": true
     },
-    "__schema26": {
+    "__schema27": {
       "maxItems": 50,
       "type": "array",
       "items": {
-        "$ref": "#/definitions/__schema27"
+        "$ref": "#/definitions/__schema28"
       }
     },
-    "__schema27": {
+    "__schema28": {
       "type": "object",
       "properties": {
         "id": {
@@ -676,12 +711,12 @@
       ],
       "additionalProperties": false
     },
-    "__schema28": {
+    "__schema29": {
       "type": "string",
       "minLength": 1,
       "maxLength": 100
     },
-    "__schema29": {
+    "__schema30": {
       "anyOf": [
         {
           "type": "object",
@@ -717,11 +752,11 @@
         }
       ]
     },
-    "__schema30": {
+    "__schema31": {
       "type": "string",
       "maxLength": 300
     },
-    "__schema31": {
+    "__schema32": {
       "type": "integer",
       "minimum": 1,
       "maximum": 4

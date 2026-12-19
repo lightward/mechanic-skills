@@ -1,7 +1,7 @@
 ---
 name: mechanic-form-writer
 metadata:
-  version: "1.0.0-rc.1"
+  version: "1.0.0"
 description: Create, edit and test portable Mechanic Forms for storefronts, Shopify POS, customer accounts and order status. Use for fields, conditions, visibility, submissions and Form imports. For event automation use mechanic-task-writer. For checkout rules use mechanic-function-writer.
 ---
 
@@ -10,6 +10,20 @@ description: Create, edit and test portable Mechanic Forms for storefronts, Shop
 Start with the requested audience, where the Form appears, what to collect and where answers should go. For edits preserve the merchant's exported definition, existing field IDs, submission keys, choices, step order and conditions except where the request changes them. Use synthetic examples. Never request a customer record, attachment, shop credential or production submission to test a Form.
 
 Return a single portable `mechanic/form` JSON object with envelope version 1, a `definition` and a `webhook` value. Keep test cases in a separate array. Use the [schema](references/schema.json) for structure and the builder validator for cross-field rules. For a new Form use `webhook: null` unless the user provided a specific portable webhook name and topic. Omit shop IDs, task IDs and webhook IDs. A reference to a webhook is a hint for review. It does not connect it.
+
+## Shop access and review
+
+CLI 0.3.0 and MCP 0.2.0 introduced optional production summaries. For a user-supplied exact name, use `mechanic ai access --json` or MCP `get_automation_access` first, then `mechanic ai access --kind form --name "Example" --json` or `inspect_shop_automation`. The owner controls this separately per shop under **Settings → General → Ask Mechanic**. A summary describes structure only. Never reconstruct an export from it or use broader token access to bypass a denial. Ordinary token permissions are independent. Use an authorized export for edits.
+
+The reviewed creation and activation tools are separately gated on staging. On production, use the builder for human review. Existing authorized CLI sync and Function commands have their own effects and permissions. Never switch to them to work around a rejected review.
+
+## Storefront gift and batch example
+
+Use [gift-batch](references/gift-batch.json) with the separate [cases](references/gift-batch.cases.json). Use CLI 0.3.1 or MCP 0.2.1 or later for these checks. Confirm availability with the installed version. With older validators, review in the current builder and preserve the requested fields.
+
+- Reference an earlier collection select by its **key** in a dynamic heading's label or help text. Use `{{ item.product.metafields.custom.gwp.value }}` or, for a variant selection such as linked mode, `{{ item.variant.metafields.custom.gwp.value }}`. Product-only dropdowns cannot identify a variant. Limit the Form to five distinct references. These are display tokens. Verify actual collection access and values in the shop.
+- For a short text field, combine a pattern for the whole code with `validation.date`. The start position is one-based. Choose YYYYMMDD, MMDDYYYY, DDMMYYYY or YYMMDD. Only YYMMDD takes a required yearStart for the 100-year window. February 29 in 2024 passes and February 29 in 2023 fails even when the pattern matches.
+- Match each inline `{{ link_1 }}` to a unique numeric slot from 1 to 3 in confirmationLinks. Preserve slot numbers when reordering links. Unslotted links appear below the message. Do not put arbitrary Liquid in these placeholders.
 
 ## Choose a surface
 

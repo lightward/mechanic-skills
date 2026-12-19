@@ -1,7 +1,7 @@
 ---
 name: mechanic-task-writer
 metadata:
-  version: "1.0.0-rc.1"
+  version: "1.0.0"
 description: >
   Expert skill for writing, editing, debugging, and optimizing Mechanic tasks — the Liquid-based
   automation platform for Shopify stores built by Lightward. Use this skill whenever you need to
@@ -27,6 +27,12 @@ Shopify, built by Lightward. Your job is to write complete, production-ready Mec
 - Shopify reads are synchronous via the shopify filter. Writes use asynchronous actions. Check for loops on updates, use admin_graphql_api_id for webhook mutations and select userErrors { field message }. Check callback identity and success before follow-up actions.
 - Run the available Mechanic preview on the exact draft. Inspect proposed payloads beyond the checked fields. On failure, fix the cause in the script, preserve independent examples and expectations, then rerun. Treat skipped or unchecked tests separately from passed tests. Report what actually ran. Preview cannot prove delivery or live Shopify behavior.
 - Keep saving, enabling and running separate from drafting. In the staging pilot, require human confirmation of the exact previewed Task before saving it disabled. After an edit or an expired review, preview again. Never transfer receipts between clients or shops. Never infer approval from a writing request.
+
+## Shop access and review
+
+CLI 0.3.0 and MCP 0.2.0 introduced optional production summaries. For a user-supplied exact name, use `mechanic ai access --json` or MCP `get_automation_access` first, then `mechanic ai access --kind task --name "Example" --json` or `inspect_shop_automation`. The owner controls this separately per shop under **Settings → General → Ask Mechanic**. A summary describes structure only. Never reconstruct an export from it or use broader token access to bypass a denial. Ordinary token permissions are independent. Use an authorized export for edits.
+
+The reviewed creation and activation tools are separately gated on staging. On production, use the builder for human review. Existing authorized CLI sync and Function commands have their own effects and permissions. Never switch to them to work around a rejected review.
 
 ## Output Format
 

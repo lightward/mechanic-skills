@@ -1,5 +1,7 @@
 ---
 name: mechanic-cli
+metadata:
+  version: "1.0.0"
 description: >
   Use this skill whenever the user is working with the Mechanic CLI, a Mechanic task repo,
   portable Form definitions, Form test cases, Function drafts and saved cart previews, local task development, task sync, task preview, task publish, API tokens,
@@ -15,6 +17,14 @@ description: >
 # Mechanic CLI
 
 Choose the writer for the work. Use `mechanic-task-writer` for Liquid event handlers, `mechanic-form-writer` for Forms and `mechanic-function-writer` for cart and checkout rules. Use the CLI for checks, review and authorized changes.
+
+## Shop access and review
+
+CLI 0.3.0 and MCP 0.2.0 introduced optional production summaries. For a user-supplied exact name, use `mechanic ai access --json` or MCP `get_automation_access` first, then `mechanic ai access --kind task --name "Example" --json` or `inspect_shop_automation`. The owner controls this separately per shop under **Settings → General → Ask Mechanic**. A summary describes structure only. Never reconstruct an export from it or use broader token access to bypass a denial. Ordinary token permissions are independent. Use an authorized export for edits.
+
+The reviewed creation and activation tools are separately gated on staging. On production, use the builder for human review. Existing authorized CLI sync and Function commands have their own effects and permissions. Never switch to them to work around a rejected review.
+
+See [production automation summaries](references/automation-summaries.md) for safe setup and examples for all three kinds.
 
 ## Shared writing guides and draft creation
 

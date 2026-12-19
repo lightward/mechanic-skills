@@ -1,0 +1,69 @@
+{
+  "format": "mechanic/form",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "name": "Gift and batch check",
+    "title": "Register a purchase",
+    "description": "Try a product and a batch code.",
+    "submitLabel": "Register",
+    "confirmation": "Thanks! Please {{ link_1 }} if you have questions.",
+    "confirmationLinks": [
+      {
+        "slot": 1,
+        "label": "contact us",
+        "url": "https://example.com/contact"
+      }
+    ],
+    "fields": [
+      {
+        "id": "item",
+        "type": "select",
+        "key": "item",
+        "label": "Product",
+        "helpText": "",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "catalog": {
+          "mode": "linked",
+          "collectionId": null,
+          "collectionTitle": "Choose a collection",
+          "availableOnly": true,
+          "showPrice": true
+        }
+      },
+      {
+        "id": "gift",
+        "type": "heading",
+        "key": "gift",
+        "label": "Includes {{ item.product.metafields.custom.gwp.value }}",
+        "helpText": "{{ item.label }} — {{ item.price }}",
+        "placeholder": "",
+        "required": false,
+        "choices": [],
+        "dynamic": true
+      },
+      {
+        "id": "code",
+        "type": "text",
+        "key": "code",
+        "label": "Batch code",
+        "helpText": "Use the date and batch number, like 240229-05.",
+        "placeholder": "",
+        "required": true,
+        "choices": [],
+        "validation": {
+          "pattern": "[0-9]{6}-[0-9]{2}",
+          "date": {
+            "start": 1,
+            "format": "YYMMDD",
+            "yearStart": 1950
+          },
+          "message": "Enter a valid batch date and number."
+        }
+      }
+    ]
+  },
+  "webhook": null
+}
