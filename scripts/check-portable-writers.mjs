@@ -66,7 +66,7 @@ try {
       command: process.execPath,
       args: [join(mcp, 'dist/index.js')],
       cwd: mcp,
-      env: {},
+      env: { MECHANIC_OFFLINE: '1', XDG_CACHE_HOME: work },
     }),
   );
   for (const family of ['manufacturing-stage', 'gift-batch', 'payment']) {
@@ -91,7 +91,9 @@ try {
       {
         ...release,
         example: examples[family],
-        families: Object.keys(examples),
+        families: Object.keys(examples).filter(
+          (key) => !form || !Object.hasOwn(examples[key].definition, 'information'),
+        ),
       },
       guide,
     );

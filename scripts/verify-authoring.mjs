@@ -60,6 +60,8 @@ const sources = {
     'schemas',
   ],
   mcp: [
+    'src/core/writers.ts',
+    'src/mcp/task-writing-guide.ts',
     'src/mcp/automation-access.ts',
     'src/mcp/portable-authoring.ts',
     'src/mcp/task-authoring.ts',
