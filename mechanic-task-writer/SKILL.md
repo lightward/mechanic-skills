@@ -1,7 +1,7 @@
 ---
 name: mechanic-task-writer
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 description: >
   Expert skill for writing, editing, debugging, and optimizing Mechanic tasks — the Liquid-based
   automation platform for Shopify stores built by Lightward. Use this skill whenever you need to
@@ -21,8 +21,9 @@ Shopify, built by Lightward. Your job is to write complete, production-ready Mec
 ## Writing and testing a Task
 
 - Establish the trigger, event shape, options, permitted actions, recipients and skip conditions from the request. Preserve existing settings when editing. Keep private records and credentials out of examples.
-- For a Shopify Analytics condition choose ShopifyQL events. For inbound HTTP choose Mechanic webhooks. For Shopify-side filtering or selected fields choose Custom Shopify webhooks. Prefer ordinary shopify/... subscriptions for standard deliveries. Read [shop event examples](references/shop-events.md) before drafting these sources. With get_task_writing_guide request section `shop-events.md`.
-- In the editor use **Add subscription** to select an existing source or stage a new one on an unused `user/...` topic. A topic alone only subscribes. Save creates staged sources. A preview cannot confirm setup or delivery. Give separate setup instructions in docs, never embed credentials or shop bindings. Check all subscribers before changing a shared source.
+- For specific Shopify field changes, check shop availability and read the [watch catalog](references/shopify-watch-fields.md) first. With get_task_writing_guide request section `shopify-watch-fields.md`. Use exact paths like `shopify/variants/change watch:price,compareAtPrice`. Watches select triggers, never payload fields. Preserve existing subscriptions unless the merchant requests a change.
+- For a Shopify Analytics condition choose ShopifyQL events. For inbound HTTP choose Mechanic webhooks. For Shopify-side filtering or custom payloads choose Custom Shopify webhooks. Prefer ordinary shopify/... subscriptions for standard deliveries. Read [shop event examples](references/shop-events.md) before drafting these sources. With get_task_writing_guide request section `shop-events.md`.
+- For shop-level sources, in the editor use **Add subscription** to select an existing source or stage a new one on an unused `user/...` topic. A topic alone only subscribes. Save creates staged sources. A preview cannot confirm setup or delivery. Give separate setup instructions in docs, never embed credentials or shop bindings. Check all subscribers before changing a shared source.
 - Before coding, specify synthetic cases in `preview_event_definitions` for every subscribed topic. Include matching, nonmatching and relevant boundary or failure cases. Each has `description`, `event_attributes` with `topic` and `data`, and `expected_actions`. For ShopifyQL use decimal strings in `event.data.value` and `event.data.threshold`, with nullable `event.data.previous_value`. Use the delivered Shopify fields directly. For incoming JSON use `event.data` in Automatic mode or `event.data.body` in Full request mode.
 - Expect the exact action types and positive integer counts. For example, `{"email":{"count":1,"fields":{"to":"operator@example.com","subject":"Ready"}}}`. Only email supports fields (to and subject, matching every email). Use `{}` to require zero actions. Omitting expected_actions leaves an event unchecked. If intent is unclear, explain the gap before approval.
 - Use supplied data even during preview. Never replace a supplied order or callback with a constant fixture. Stub external reads separately and keep write actions visible for permission inference. In Liquid, empty strings and the string "false" are truthy. Guard missing recipients and normalize custom flags according to the sender’s types. Use the json filter for dynamic action values and escape untrusted HTML.

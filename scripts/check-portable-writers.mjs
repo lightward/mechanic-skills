@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 if (args.length !== 4)
@@ -69,19 +69,31 @@ try {
       env: { MECHANIC_OFFLINE: '1', XDG_CACHE_HOME: work },
     }),
   );
-  const section = 'shop-events.md';
-  const source = readFileSync(
-    join(skills, 'mechanic-task-writer', 'references', section),
-    'utf8',
-  );
   const task = read(join(api, 'vendor/mechanic-task-writer.json'));
-  const cliSection = run(['tasks', 'guide', '--section', section]);
-  const tool = await call('get_task_writing_guide', { section });
-  assert.equal(task.references[section], source);
-  assert.equal(cliSection.content, source);
-  assert.equal(tool.instructions, source);
-  assert.equal(cliSection.sha256, task.sha256);
-  assert.equal(tool.sha256, task.sha256);
+  const watchSection = 'shopify-watch-fields.md';
+  for (const section of ['shop-events.md', watchSection]) {
+    const source = readFileSync(
+      join(skills, 'mechanic-task-writer', 'references', section),
+      'utf8',
+    );
+    const cliSection = run(['tasks', 'guide', '--section', section]);
+    const tool = await call('get_task_writing_guide', { section });
+    assert.equal(task.references[section], source);
+    assert.equal(cliSection.content, source);
+    assert.equal(tool.instructions, source);
+    assert.equal(cliSection.sha256, task.sha256);
+    assert.equal(tool.sha256, task.sha256);
+  }
+  const { catalogVersion, watchFields } = await import(
+    pathToFileURL(join(cli, 'dist/shopify-event-fields.generated.js')).href
+  );
+  const [, catalog] = task.references[watchSection].match(
+    /^```json\n([\s\S]*?)^```$/m,
+  );
+  assert.deepEqual(JSON.parse(catalog), {
+    version: catalogVersion,
+    topics: watchFields,
+  });
   console.log('task', task.version, task.sha256);
   for (const family of ['manufacturing-stage', 'gift-batch', 'payment']) {
     const kind = family === 'payment' ? 'function' : 'form';
