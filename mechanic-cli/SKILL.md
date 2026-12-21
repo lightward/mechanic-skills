@@ -1,7 +1,7 @@
 ---
 name: mechanic-cli
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
 description: >
   Use this skill whenever the user is working with the Mechanic CLI, a Mechanic task repo,
   portable Form definitions, Form test cases, Function drafts and saved cart previews, local task development, task sync, task preview, task publish, API tokens,
@@ -18,6 +18,10 @@ description: >
 
 Choose the writer for the work. Use `mechanic-task-writer` for Liquid event handlers, `mechanic-form-writer` for Forms and `mechanic-function-writer` for cart and checkout rules. Use the CLI for checks, review and authorized changes.
 
+## Shop event setup
+
+Use `mechanic tasks guide --section shop-events.md` with a bundle that lists this section in `mechanic tasks guide --json`. Otherwise use the current Task Writer skill. For ShopifyQL events and new webhooks, confirm the source and topic in the editor under **Add subscription**. On an authorized shop, `mechanic webhooks list --json` lists enabled incoming webhooks. It cannot establish that a topic is free or identify every ShopifyQL event or custom Shopify webhook. Ordinary Task sync and synthetic preview do not provision sources. Never put webhook URLs in a project.
+
 ## Shop access and review
 
 CLI 0.3.0 and MCP 0.2.0 introduced optional production summaries. For a user-supplied exact name, use `mechanic ai access --json` or MCP `get_automation_access` first, then `mechanic ai access --kind task --name "Example" --json` or `inspect_shop_automation`. The owner controls this separately per shop under **Settings → General → Ask Mechanic**. A summary describes structure only. Never reconstruct an export from it or use broader token access to bypass a denial. Ordinary token permissions are independent. Use an authorized export for edits.
@@ -28,7 +32,7 @@ See [production automation summaries](references/automation-summaries.md) for sa
 
 ## Shared writing guides and draft creation
 
-Check the installed subcommand's help first. In builds with the shared writers, use `mechanic tasks guide --section core`, `mechanic forms guide` and `mechanic functions guide` offline. Add `--json` to inspect the version and digest. Compare these across clients if instructions differ. Keep examples synthetic and preserve the checks when repairing a definition.
+Check the installed subcommand's help first. Start with `mechanic tasks guide --section core`. In CLI 0.3.2 this checks for compatible public Task guide patches on use, at most once every 15 minutes. Add `--offline` to use the verified local cache or packaged guide without a network check. Use `--bundled` to compare the exact shipped guide. Earlier versions with this command read only the packaged guide. The Form and Function guides remain available offline via `mechanic forms guide` and `mechanic functions guide`. Add `--json` to inspect the version and digest. Compare these across clients if instructions differ. Keep examples synthetic and preserve the checks when repairing a definition.
 
 For Forms use `mechanic forms validate <file>` and `mechanic forms preview <file> --cases <file>`. Keep answers and expectations separate from the portable Form. Review each result even when the file imports successfully.
 

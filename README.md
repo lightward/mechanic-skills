@@ -102,3 +102,15 @@ node --test scripts/*.test.mjs
 ```
 
 Review the changed fingerprints with the source diffs. Pin the resulting skills commit in each companion authoring workflow. If a client fails, fix the source or regenerate from the reviewed release before publishing. Never pull live shop data for these tests.
+
+### Shop event guidance
+
+Use [shop-events.md](mechanic-task-writer/references/shop-events.md) for ShopifyQL events, incoming Mechanic webhooks and filtered Shopify webhooks. Each JSON block is a complete synthetic Task checked through the in-app Ask reviewer. Keep the setup instructions and examples together. The CLI and MCP use the same section name. The public Learn assistant uses the published docs separately.
+
+When the editor picker, webhook setup, or ShopifyQL trigger and payload change, review the shared core and these examples before refreshing the fingerprints. Run the API Task Writer specs and the cross-client check above. The lock checks the listed files only. Add new source paths when moving this behavior or adding another source type. A green source check cannot verify a published package or a running app.
+
+### Task guide refresh
+
+Treat an edit to the current references or core as a content patch. Bump the Task Writer patch version for changed content and run the checks above. Keep the same reference filenames and major and minor version. Adding a section or changing the feature set needs coordinated client updates. Check the archive against the installed readers before making it public.
+
+Test an upgrade with the previous cache, a newer compatible patch, a rollback and an incompatible archive. The same version must never identify two different guides. Confirm that a failed refresh preserves the last verified guide and that a clean offline installation reads the bundled copy. Roll back published guidance with a newer corrected patch so clients that have already accepted it can recover.
