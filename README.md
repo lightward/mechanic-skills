@@ -21,6 +21,18 @@ Use [owner-approved summaries](mechanic-cli/references/automation-summaries.md) 
 
 Use matching builds for the staging pilot. Read the [Task review](mechanic-cli/references/stateless-task-authoring.md) and [Form and Function review](mechanic-cli/references/reviewed-builder-creation.md) instructions first. Staging saves require human confirmation. A separate, optional [live change review](mechanic-cli/references/reviewed-live-changes.md) covers enabling and disabling Tasks, publishing and unpublishing Forms, and activating and deactivating Functions. Each action needs fresh confirmation and can affect a real shop. Installing the released skills does not enable shop access or activate an assistant.
 
+Shopify watches use the Mechanic API’s launch topics and editor field choices. The Task writer ships the versioned catalog in `shopify-watch-fields.md`, loaded on demand. The Learn reference and the CLI validator use the same source. The app checks shop availability separately.
+
+To check these files, use a local fish terminal in the Mechanic API checkout with the other repositories as siblings. Omit the docs argument to check the skill alone.
+
+```fish
+set -lx PATH $HOME/.rbenv/shims $PATH
+bin/rails runner ../mechanic-skills/scripts/sync-shopify-watch-fields.rb --check ../mechanic-docs
+bin/rails runner ../mechanic-cli/scripts/sync-shopify-event-fields.rb --check
+```
+
+For a change, rerun both commands without `--check` before syncing the Task guide below. Review new paths against the API, bump the Task writer version and run the cross-client checks. Update the Learn page in the same release.
+
 The skill folders own the writing instructions. The UI supplies Form templates, portable schemas and the builders used to check examples. The sync scripts regenerate the clients’ pinned copies. The API verifies the digest and uses the guide selected in the saved tool call. Form cases travel separately from the definition. Function test carts stay inside it.
 
 In a local fish terminal from mechanic-skills, with sibling checkouts, Node 22 and dependencies installed, run the following. Adjust the four paths for separate worktrees.

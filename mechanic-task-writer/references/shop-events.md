@@ -1,5 +1,7 @@
 # Shop events in Task drafts
 
+For a specific Shopify field changing, start with [Shopify field watches](shopify-watch-fields.md). The watch lives on the Task’s subscription line. It needs no shared source or `user/...` topic. For a filtered metaobject update such as `type:book`, use a Custom Shopify webhook.
+
 Choose what produces the event before writing Liquid. In **Add subscription**, pick an existing source only after confirming its topic, behavior and subscribers in the shop. Several webhooks can feed one topic. A Task subscribed once can receive all those deliveries. Never infer the source or an unused topic from its name, a search result or a preview.
 
 For a new source choose **New** in the appropriate group, give it a name and an unused topic like `user/sales/daily_goal` (two parts after `user/`, lowercase letters, digits and underscores). Choose **Add to task**. Saving the Task creates the staged source in Settings. Discarding or previewing creates nothing. If the draft already contains the proposed topic and the editor marks it taken, check existing sources and subscribers first. For a genuinely new source remove the placeholder line from the draft before adding it through the picker.

@@ -37,6 +37,7 @@ const sources = {
     'components/TaskForm/Subscriptions/index.tsx',
     'components/ShopifyQL/Fields.tsx',
     'lib/taskSubscriptions.ts',
+    'lib/askShopifyWatches.ts',
     'lib/shopifyqlEvents.ts',
     'lib/userEventTopics.ts',
     'lib/portableAuthoring.ts',
@@ -64,10 +65,14 @@ const sources = {
     'activation',
     'docs_chat/automation_summary',
     'docs_chat/task_writer',
+    'docs_chat/task_review',
     'docs_chat/portable_writer',
   ]
     .map((name) => 'app/services/' + name + '.rb')
     .concat([
+      'app/lib/mechanic/shopify_events.rb',
+      'app/lib/mechanic/shopify_events/trigger_catalog.rb',
+      'config/shopify_events',
       'app/models/shopifyql_watch.rb',
       'app/models/custom_shopify_webhook_subscription.rb',
       'app/models/webhook_token.rb',
@@ -78,6 +83,9 @@ const sources = {
     'src/task-authoring.ts',
     'src/commands/ai',
     'src/commands/tasks/guide.ts',
+    'src/shopify-watches.ts',
+    'src/shopify-event-fields.generated.ts',
+    'scripts/sync-shopify-event-fields.rb',
     'schemas',
   ],
   mcp: [

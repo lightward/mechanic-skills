@@ -56,3 +56,27 @@ test('the shared core routes all three shop sources to runnable Task examples', 
   assert.equal(shipment.body.status, 'ready');
   assert.deepEqual(Object.keys(product).sort(), ['id', 'status']);
 });
+
+test('the Task writer routes field changes to the launch catalog on demand', () => {
+  const file = 'shopify-watch-fields.md';
+  const core = read('SKILL.md')
+    .split('## Writing and testing a Task')[1]
+    .split('\n## ')[0];
+  assert.ok(core.includes('references/' + file));
+  assert.ok(!core.includes('```json'));
+  const reference = read('references/' + file);
+  const [, json] = reference.match(/^```json\n([\s\S]*?)^```$/m);
+  const { version, topics } = JSON.parse(json);
+  assert.equal(version, '2027-01');
+  assert.equal(Object.keys(topics).length, 7);
+  assert.deepEqual(topics['shopify/variants/create'], []);
+  assert.deepEqual(topics['shopify/variants/delete'], []);
+  const paths = Object.values(topics).flat();
+  assert.equal(paths.filter((p) => p === 'metafield.namespace.key').length, 4);
+  assert.equal(paths.length, 190);
+  assert.ok(topics['shopify/variants/change'].includes('compareAtPrice'));
+  assert.ok(!topics['shopify/variants/change'].includes('compare_at_price'));
+  assert.ok(topics['shopify/inventory_items/change'].includes('tracked'));
+  assert.ok(!topics['shopify/inventory_levels/change']);
+  assert.ok(!topics['shopify/collections/change']);
+});
