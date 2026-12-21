@@ -75,7 +75,7 @@ try {
     'utf8',
   );
   const task = read(join(api, 'vendor/mechanic-task-writer.json'));
-  const cliSection = run(['tasks', 'guide', '--section', section]);
+  const cliSection = run(['tasks', 'guide', '--bundled', '--section', section]);
   const tool = await call('get_task_writing_guide', { section });
   assert.equal(task.references[section], source);
   assert.equal(cliSection.content, source);
