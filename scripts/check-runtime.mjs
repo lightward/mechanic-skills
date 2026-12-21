@@ -56,6 +56,23 @@ assert.deepEqual(
   result.report.cases.map((row) => row.status),
   Array(4).fill('Passed'),
 );
+// A valid calendar date can still fall outside the allowed range.
+const bounded = structuredClone(gift);
+const limits = bounded.definition.fields[2].validation;
+limits.earliest = { kind: 'fixed', date: '2024-02-29' };
+limits.latest = { kind: 'fixed', date: '2024-02-29' };
+const boundary = ['240228', '240229', '240301'].map((day) => ({
+  name: day,
+  answers: { ...cases[0].answers, code: day + '-05' },
+  expected: { errors: day === '240229' ? [] : ['code'] },
+}));
+const statuses = (form) =>
+  validate(form, boundary).report.cases.map((row) => row.status);
+assert.deepEqual(statuses(bounded), ['Passed', 'Passed', 'Passed']);
+assert.deepEqual(statuses(gift), ['Changed', 'Passed', 'Changed']);
+limits.earliest.date = '2024-03-01';
+assert.equal(validate(bounded).report.valid, false);
+
 const broken = structuredClone(gift);
 delete broken.definition.fields[2].validation.date;
 assert.deepEqual(
