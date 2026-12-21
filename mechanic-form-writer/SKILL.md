@@ -1,7 +1,7 @@
 ---
 name: mechanic-form-writer
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 description: Create, edit and test portable Mechanic Forms for storefronts, Shopify POS, customer accounts and order status. Use for fields, conditions, visibility, submissions and Form imports. For event automation use mechanic-task-writer. For checkout rules use mechanic-function-writer.
 ---
 
@@ -23,6 +23,8 @@ Use [gift-batch](references/gift-batch.json) with the separate [cases](reference
 
 - Reference an earlier collection select by its **key** in a dynamic heading's label or help text. Use `{{ item.product.metafields.custom.gwp.value }}` or, for a variant selection such as linked mode, `{{ item.variant.metafields.custom.gwp.value }}`. Product-only dropdowns cannot identify a variant. Limit the Form to five distinct references. These are display tokens. Verify actual collection access and values in the shop.
 - For a short text field, combine a pattern for the whole code with `validation.date`. The start position is one-based. Choose YYYYMMDD, MMDDYYYY, DDMMYYYY or YYMMDD. Only YYMMDD takes a required yearStart for the 100-year window. February 29 in 2024 passes and February 29 in 2023 fails even when the pattern matches.
+- Every two-digit year has a match. With yearStart 1930, 30 means 1930 and 29 means 2029. Prefer four-digit years if the century matters.
+- For a storefront Date field or a Short answer with a date check, set optional inclusive `validation.earliest` and `validation.latest` independently. Use `{"kind":"fixed","date":"2024-02-29"}`, `{"kind":"today"}`, or `{"kind":"before","amount":10,"unit":"years"}`. Relative limits use before or after, 1–999 days, months or years, and the visitor’s local date. Short months use their last day when needed. A latest date ten years before today includes someone turning ten today. Recheck in the receiving task. Use the current builder if an installed validator lacks date limits.
 - Match each inline `{{ link_1 }}` to a unique numeric slot from 1 to 3 in confirmationLinks. Preserve slot numbers when reordering links. Unslotted links appear below the message. Do not put arbitrary Liquid in these placeholders.
 
 ## Choose a surface

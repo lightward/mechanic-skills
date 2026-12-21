@@ -50,6 +50,7 @@ const sources = {
   api: [
     'storefront_forms/definition',
     'storefront_forms/field_pattern',
+    'storefront_forms/field_options',
     'storefront_forms/dynamic_text',
     'shop_functions/compiler',
     'shopifyql_events',
