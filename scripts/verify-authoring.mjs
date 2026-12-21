@@ -64,10 +64,15 @@ const sources = {
     'activation',
     'docs_chat/automation_summary',
     'docs_chat/task_writer',
+    'docs_chat/task_writer_release',
+    'docs_chat/task_review',
+    'docs_chat/claude',
+    'docs_chat/turn',
     'docs_chat/portable_writer',
   ]
     .map((name) => 'app/services/' + name + '.rb')
     .concat([
+      'app/workers/refresh_task_writer_worker.rb',
       'app/models/shopifyql_watch.rb',
       'app/models/custom_shopify_webhook_subscription.rb',
       'app/models/webhook_token.rb',
@@ -78,6 +83,7 @@ const sources = {
     'src/task-authoring.ts',
     'src/commands/ai',
     'src/commands/tasks/guide.ts',
+    'src/task-writer.ts',
     'schemas',
   ],
   mcp: [

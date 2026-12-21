@@ -1,7 +1,7 @@
 ---
 name: mechanic-cli
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 description: >
   Use this skill whenever the user is working with the Mechanic CLI, a Mechanic task repo,
   portable Form definitions, Form test cases, Function drafts and saved cart previews, local task development, task sync, task preview, task publish, API tokens,
@@ -32,7 +32,7 @@ See [production automation summaries](references/automation-summaries.md) for sa
 
 ## Shared writing guides and draft creation
 
-Check the installed subcommand's help first. In builds with the shared writers, use `mechanic tasks guide --section core`, `mechanic forms guide` and `mechanic functions guide` offline. Add `--json` to inspect the version and digest. Compare these across clients if instructions differ. Keep examples synthetic and preserve the checks when repairing a definition.
+Check the installed subcommand's help first. Start with `mechanic tasks guide --section core`. In CLI 0.3.2 this checks for compatible public Task guide patches on use, at most once every 15 minutes. Add `--offline` to use the verified local cache or packaged guide without a network check. Use `--bundled` to compare the exact shipped guide. Earlier versions with this command read only the packaged guide. The Form and Function guides remain available offline via `mechanic forms guide` and `mechanic functions guide`. Add `--json` to inspect the version and digest. Compare these across clients if instructions differ. Keep examples synthetic and preserve the checks when repairing a definition.
 
 For Forms use `mechanic forms validate <file>` and `mechanic forms preview <file> --cases <file>`. Keep answers and expectations separate from the portable Form. Review each result even when the file imports successfully.
 
