@@ -1,7 +1,7 @@
 ---
 name: mechanic-cli
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 description: >
   Use this skill whenever the user is working with the Mechanic CLI, a Mechanic task repo,
   portable Form definitions, Form test cases, Function drafts and saved cart previews, local task development, task sync, task preview, task publish, API tokens,
@@ -17,6 +17,10 @@ description: >
 # Mechanic CLI
 
 Choose the writer for the work. Use `mechanic-task-writer` for Liquid event handlers, `mechanic-form-writer` for Forms and `mechanic-function-writer` for cart and checkout rules. Use the CLI for checks, review and authorized changes.
+
+## Shop event setup
+
+Use `mechanic tasks guide --section shop-events.md` with a bundle that lists this section in `mechanic tasks guide --json`. Otherwise use the current Task Writer skill. For ShopifyQL events and new webhooks, confirm the source and topic in the editor under **Add subscription**. On an authorized shop, `mechanic webhooks list --json` lists enabled incoming webhooks. It cannot establish that a topic is free or identify every ShopifyQL event or custom Shopify webhook. Ordinary Task sync and synthetic preview do not provision sources. Never put webhook URLs in a project.
 
 ## Shop access and review
 
