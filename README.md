@@ -85,7 +85,7 @@ Mechanic has a public MCP server that provides access to the task library and do
 
 ## License
 
-MIT
+Mechanic Skills is released into the public domain under [the Unlicense](./UNLICENSE).
 
 ## Maintaining the authoring contract
 
