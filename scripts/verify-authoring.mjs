@@ -31,6 +31,14 @@ const sources = {
     'scripts/sync-task-writer.mjs',
   ],
   ui: [
+    // The editor creates shop sources outside the portable builders.
+    'components/TaskForm/Subscriptions/Picker.tsx',
+    'components/TaskForm/Subscriptions/WebhookFields.tsx',
+    'components/TaskForm/Subscriptions/index.tsx',
+    'components/ShopifyQL/Fields.tsx',
+    'lib/taskSubscriptions.ts',
+    'lib/shopifyqlEvents.ts',
+    'lib/userEventTopics.ts',
     'lib/portableAuthoring.ts',
     'lib/formBuilder',
     'lib/functionBuilder',
@@ -44,6 +52,12 @@ const sources = {
     'storefront_forms/field_pattern',
     'storefront_forms/dynamic_text',
     'shop_functions/compiler',
+    'shopifyql_events',
+    'shopifyql_events/setup',
+    'shopifyql_events/poll',
+    'shopifyql_events/reader',
+    'task_webhook_setup',
+    'docs_chat/independent_tests',
     'task_preview_expectations',
     'task_authoring',
     'portable_authoring',
@@ -51,12 +65,19 @@ const sources = {
     'docs_chat/automation_summary',
     'docs_chat/task_writer',
     'docs_chat/portable_writer',
-  ].map((name) => 'app/services/' + name + '.rb'),
+  ]
+    .map((name) => 'app/services/' + name + '.rb')
+    .concat([
+      'app/models/shopifyql_watch.rb',
+      'app/models/custom_shopify_webhook_subscription.rb',
+      'app/models/webhook_token.rb',
+    ]),
   cli: [
     'src/automation-access.ts',
     'src/portable-authoring.ts',
     'src/task-authoring.ts',
     'src/commands/ai',
+    'src/commands/tasks/guide.ts',
     'schemas',
   ],
   mcp: [

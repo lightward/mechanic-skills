@@ -69,6 +69,20 @@ try {
       env: { MECHANIC_OFFLINE: '1', XDG_CACHE_HOME: work },
     }),
   );
+  const section = 'shop-events.md';
+  const source = readFileSync(
+    join(skills, 'mechanic-task-writer', 'references', section),
+    'utf8',
+  );
+  const task = read(join(api, 'vendor/mechanic-task-writer.json'));
+  const cliSection = run(['tasks', 'guide', '--section', section]);
+  const tool = await call('get_task_writing_guide', { section });
+  assert.equal(task.references[section], source);
+  assert.equal(cliSection.content, source);
+  assert.equal(tool.instructions, source);
+  assert.equal(cliSection.sha256, task.sha256);
+  assert.equal(tool.sha256, task.sha256);
+  console.log('task', task.version, task.sha256);
   for (const family of ['manufacturing-stage', 'gift-batch', 'payment']) {
     const kind = family === 'payment' ? 'function' : 'form';
     const dir = join(skills, 'mechanic-' + kind + '-writer', 'references');
@@ -92,7 +106,8 @@ try {
         ...release,
         example: examples[family],
         families: Object.keys(examples).filter(
-          (key) => !form || !Object.hasOwn(examples[key].definition, 'information'),
+          (key) =>
+            !form || !Object.hasOwn(examples[key].definition, 'information'),
         ),
       },
       guide,
