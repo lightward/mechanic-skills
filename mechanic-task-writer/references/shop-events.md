@@ -10,7 +10,7 @@ Review shared changes with the merchant. Editing a shared source affects other T
 
 ## A daily Shopify Analytics goal
 
-Choose **ShopifyQL events** for a numeric condition on a report. Set `FROM sales SHOW total_sales DURING today`, metric `total_sales`, **Reaches or exceeds** 5000, **Once per period** and **Day**. Expect exactly one row with a numeric metric. Check access to reports (`read_reports`) and the last reading in Settings. With an enabled subscriber, Mechanic normally checks every ten minutes. Analytics can lag and short-lived changes may be missed.
+Choose **ShopifyQL events** for a numeric condition on a report. Set `FROM sales SHOW total_sales DURING today`, metric `total_sales`, **Reaches or exceeds** 5000, **Once per period** and **Day**. Expect exactly one row with a numeric metric. Check access to reports (`read_reports`) and the last reading in Settings. With an enabled subscriber, Mechanic normally checks every two minutes. Analytics can lag and short-lived changes may be missed.
 
 Choose the condition that matches your threshold. For example, use **Reaches or exceeds** for at least 5000, **Rises above** for more than 5000, **Reaches or falls below** for at most 5000, or **Falls below** for less than 5000. For a drop from one period to another, first decide which periods to compare. A fixed threshold on today's sales can match just after midnight when the daily total resets.
 

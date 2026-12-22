@@ -1,7 +1,7 @@
 ---
 name: mechanic-task-writer
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 description: >
   Expert skill for writing, editing, debugging, and optimizing Mechanic tasks — the Liquid-based
   automation platform for Shopify stores built by Lightward. Use this skill whenever you need to
