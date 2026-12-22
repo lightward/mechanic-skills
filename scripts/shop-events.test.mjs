@@ -21,6 +21,7 @@ test('the shared core routes all three shop sources to runnable Task examples', 
     assert.ok(core.includes(phrase), 'Missing from core: ' + phrase);
   }
   const ref = read('references/shop-events.md');
+  assert.match(ref, /normally checks every two minutes/);
   const examples = [...ref.matchAll(/^```json\n([\s\S]*?)^```$/gm)].map(
     ([, json]) => JSON.parse(json),
   );
