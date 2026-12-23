@@ -1,7 +1,7 @@
 ---
 name: mechanic-function-writer
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 description: Author, edit and test portable Mechanic Function JSON for discounts, cart and checkout validation, bundles, delivery options and payment methods. Use for a rule a merchant will review in the Mechanic Functions builder. Use mechanic-task-writer for event-driven Liquid tasks.
 ---
 
@@ -16,6 +16,10 @@ For an existing rule, start with the merchant’s **View definition** JSON. For 
 | Split a kit into the variants to ship | [Two-item bundle](references/two-item-bundle.json) |
 | Hide express delivery for mixed preorder carts | [Preorder delivery](references/preorder-delivery.json) |
 | Hide a payment method above a threshold | [Cash on delivery](references/cash-on-delivery-limit.json) |
+
+For a decimal variant metafield, use `"kind":"price"` for the target unit price or `"kind":"fixed"` for the amount to subtract per unit. Use `"scope":"items"`, `"amount":null`, `"limit":null`, `"order":"lowest"` and `"amountMetafield":{"owner":"variant","key":"custom.wholesale_price"}`. Keep customer eligibility separate. With a selling price of 18 and a field of 10, the price rule saves 8 and the amount-off rule saves 10 per unit. Lower selling prices stay lower. Reductions stop at zero. Missing, invalid, nonpositive and rounded-to-zero values skip that line.
+
+Store the field in shop currency. In test carts use cart currency and set `"itemAmounts":{"custom.wholesale_price":{"Black T-shirt":"10"}}` for the sample variant or use the exported variant alias for a real item. Use each field consistently as money, a percentage or a tier map. Test a missing value, a lower price, multiple units and a shopper who does not qualify. Every path must use a variant metafield and the whole rule can use up to two keys. Omit groups, repeat rewards, unit limits, compare-at pricing, product metafield filters and cart or line attributes.
 
 When the percentage comes from a metafield, keep customer eligibility separate from the source of the percentage. For an item percentage discount use `percentageMetafield` with the requested owner and key. Set the fixed amount to zero and test both a qualifying value and a missing or invalid value. When the merchant wants a fixed percentage with a quantity cap, keep the percentage in the rule.
 
