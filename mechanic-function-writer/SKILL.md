@@ -1,7 +1,7 @@
 ---
 name: mechanic-function-writer
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 description: Author, edit and test portable Mechanic Function JSON for discounts, cart and checkout validation, bundles, delivery options and payment methods. Use for a rule a merchant will review in the Mechanic Functions builder. Use mechanic-task-writer for event-driven Liquid tasks.
 ---
 
@@ -16,6 +16,10 @@ For an existing rule, start with the merchant’s **View definition** JSON. For 
 | Split a kit into the variants to ship | [Two-item bundle](references/two-item-bundle.json) |
 | Hide express delivery for mixed preorder carts | [Preorder delivery](references/preorder-delivery.json) |
 | Hide a payment method above a threshold | [Cash on delivery](references/cash-on-delivery-limit.json) |
+
+For checkout validation, use `variantDateOutsideWindow` to check a variant Date metafield against the shop's local calendar date. See the [60-day back issues example](references/back-issues.example.json). Set `key` to a single namespace.key across all paths. In `source`, choose a specific collection, variant, product tag or product metafield. For today and the previous 59 days set `daysBefore` to 59 and `daysAfter` to 0. Both endpoints count. Any matching line with a missing, invalid or out-of-window date satisfies this condition. Set the Date field on all selected variants before activation.
+
+In test carts, set `shopDate` to a fixed YYYY-MM-DD date. Supply sample dates by field and variant in `itemDates`, such as `{"custom.issue_date":{"Black T-shirt":"2024-01-12"}}`. Keep the same item in a second cart and advance the store date by one day to test expiration. Also test an unrelated item, a future date and a missing date.
 
 For a decimal variant metafield, use `"kind":"price"` for the target unit price or `"kind":"fixed"` for the amount to subtract per unit. Use `"scope":"items"`, `"amount":null`, `"limit":null`, `"order":"lowest"` and `"amountMetafield":{"owner":"variant","key":"custom.wholesale_price"}`. Keep customer eligibility separate. With a selling price of 18 and a field of 10, the price rule saves 8 and the amount-off rule saves 10 per unit. Lower selling prices stay lower. Reductions stop at zero. Missing, invalid, nonpositive and rounded-to-zero values skip that line.
 

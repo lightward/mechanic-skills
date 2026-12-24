@@ -1,0 +1,196 @@
+{
+  "format": "mechanic/function",
+  "version": 1,
+  "definition": {
+    "version": 1,
+    "name": "Limit back issues to the last 60 days",
+    "sampleCatalog": "example",
+    "collection": "All collections",
+    "excludeSubscriptions": false,
+    "match": "all",
+    "conditions": [
+      {
+        "type": "variantDateOutsideWindow",
+        "key": "custom.issue_date",
+        "daysBefore": 59,
+        "daysAfter": 0,
+        "source": {
+          "collection": "All collections",
+          "tag": "back-issues",
+          "purchase": "any",
+          "preorder": "any"
+        }
+      }
+    ],
+    "action": {
+      "family": "validation",
+      "message": "This issue is unavailable. Remove it and select an issue from the last 60 days."
+    },
+    "testCarts": [
+      {
+        "name": "Today",
+        "expected": {
+          "family": "validation",
+          "message": null
+        },
+        "cart": {
+          "member": false,
+          "shopDate": "2024-03-11",
+          "quantities": [0, 0, 0, 1, 0, 1],
+          "extraItems": [
+            {
+              "variant": "Sample issue",
+              "collection": "All collections",
+              "tags": ["back-issues"],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false,
+              "cents": 1000
+            }
+          ],
+          "itemDates": {
+            "custom.issue_date": {
+              "Sample issue": "2024-03-11"
+            }
+          }
+        }
+      },
+      {
+        "name": "Last allowed day",
+        "expected": {
+          "family": "validation",
+          "message": null
+        },
+        "cart": {
+          "member": false,
+          "shopDate": "2024-03-11",
+          "quantities": [0, 0, 0, 1, 0, 1],
+          "extraItems": [
+            {
+              "variant": "Sample issue",
+              "collection": "All collections",
+              "tags": ["back-issues"],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false,
+              "cents": 1000
+            }
+          ],
+          "itemDates": {
+            "custom.issue_date": {
+              "Sample issue": "2024-01-12"
+            }
+          }
+        }
+      },
+      {
+        "name": "Same cart after midnight",
+        "expected": {
+          "family": "validation",
+          "message": "This issue is unavailable. Remove it and select an issue from the last 60 days."
+        },
+        "cart": {
+          "member": false,
+          "shopDate": "2024-03-12",
+          "quantities": [0, 0, 0, 1, 0, 1],
+          "extraItems": [
+            {
+              "variant": "Sample issue",
+              "collection": "All collections",
+              "tags": ["back-issues"],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false,
+              "cents": 1000
+            }
+          ],
+          "itemDates": {
+            "custom.issue_date": {
+              "Sample issue": "2024-01-12"
+            }
+          }
+        }
+      },
+      {
+        "name": "Future issue",
+        "expected": {
+          "family": "validation",
+          "message": "This issue is unavailable. Remove it and select an issue from the last 60 days."
+        },
+        "cart": {
+          "member": false,
+          "shopDate": "2024-03-11",
+          "quantities": [0, 0, 0, 1, 0, 1],
+          "extraItems": [
+            {
+              "variant": "Sample issue",
+              "collection": "All collections",
+              "tags": ["back-issues"],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false,
+              "cents": 1000
+            }
+          ],
+          "itemDates": {
+            "custom.issue_date": {
+              "Sample issue": "2024-03-12"
+            }
+          }
+        }
+      },
+      {
+        "name": "Missing date",
+        "expected": {
+          "family": "validation",
+          "message": "This issue is unavailable. Remove it and select an issue from the last 60 days."
+        },
+        "cart": {
+          "member": false,
+          "shopDate": "2024-03-11",
+          "quantities": [0, 0, 0, 1, 0, 1],
+          "extraItems": [
+            {
+              "variant": "Sample issue",
+              "collection": "All collections",
+              "tags": ["back-issues"],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false,
+              "cents": 1000
+            }
+          ],
+          "itemDates": {
+            "custom.issue_date": {}
+          }
+        }
+      },
+      {
+        "name": "Unrelated product only",
+        "expected": {
+          "family": "validation",
+          "message": null
+        },
+        "cart": {
+          "member": false,
+          "shopDate": "2024-03-11",
+          "quantities": [0, 0, 0, 1, 0, 0],
+          "extraItems": [
+            {
+              "variant": "Sample issue",
+              "collection": "All collections",
+              "tags": ["back-issues"],
+              "metafields": {},
+              "subscription": false,
+              "preorder": false,
+              "cents": 1000
+            }
+          ],
+          "itemDates": {
+            "custom.issue_date": {}
+          }
+        }
+      }
+    ]
+  }
+}
