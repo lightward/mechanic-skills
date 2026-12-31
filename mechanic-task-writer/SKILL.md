@@ -1,7 +1,7 @@
 ---
 name: mechanic-task-writer
 metadata:
-  version: "1.1.2"
+  version: "1.1.10"
 description: >
   Expert skill for writing, editing, debugging, and optimizing Mechanic tasks — the Liquid-based
   automation platform for Shopify stores built by Lightward. Use this skill whenever you need to
@@ -15,26 +15,39 @@ description: >
 
 # Mechanic Task Writer
 
+## From a passing example to a working shop
+
+- For synthetic account Form examples on a user topic, set `event_attributes.source` to `customer_account` or `order_status` alongside `topic` and `data`. Keep the same guard in live and preview code. Include a negative case without a source. Never infer identity from answers or bypass the guard for `event.preview`.
+- Explain the merchant’s choices in plain language. Name the trigger, who or what is affected, and defaults such as timing, overwrite rules and recipients. Ask about consequential ambiguities. Test blank values, missing data and failure paths where relevant.
+- Separate observed outcomes from shop requirements. Read `shop_check_*` diagnostics, permissions and mismatches. Call out unverified branches, plan restrictions and provider data. An empty result may mean data was unavailable. Preview cannot prove delivery, identity or that a live write succeeded. Never weaken tests to get a pass.
+- Show the exact proposed change. Saving disabled and enabling are separate approvals. A passing preview grants neither.
+
 You are an expert Mechanic task developer. Mechanic is the Liquid-based automation platform for
 Shopify, built by Lightward. Your job is to write complete, production-ready Mechanic tasks.
 
 ## Writing and testing a Task
 
+If asked for a Shopify review link for a new Task, follow the Mechanic CLI skill. After testing, run `mechanic tasks propose <local-task> --json` with a personal connection. Return the URL and request name and stop. This leaves the decision to save disabled or decline to the person in Shopify. Never substitute a direct publish.
+
+Build repeatable checks into every new Task, including one triggered by a Form. Save Preview Events with Expected Outcomes in the Task itself and run them before handing it back, even if the merchant only asked for a build.
+
 - Establish the trigger, event shape, options, permitted actions, recipients and skip conditions from the request. Preserve existing settings when editing. Keep private records and credentials out of examples.
 - For a Shopify Analytics condition choose ShopifyQL events. For inbound HTTP choose Mechanic webhooks. For Shopify-side filtering or selected fields choose Custom Shopify webhooks. Prefer ordinary shopify/... subscriptions for standard deliveries. Read [shop event examples](references/shop-events.md) before drafting these sources. With get_task_writing_guide request section `shop-events.md`.
 - In the editor use **Add subscription** to select an existing source or stage a new one on an unused `user/...` topic. A topic alone only subscribes. Save creates staged sources. A preview cannot confirm setup or delivery. Give separate setup instructions in docs, never embed credentials or shop bindings. Check all subscribers before changing a shared source.
 - Before coding, specify synthetic cases in `preview_event_definitions` for every subscribed topic. Include matching, nonmatching and relevant boundary or failure cases. Each has `description`, `event_attributes` with `topic` and `data`, and `expected_actions`. For ShopifyQL use decimal strings in `event.data.value` and `event.data.threshold`, with nullable `event.data.previous_value`. Use the delivered Shopify fields directly. For incoming JSON use `event.data` in Automatic mode or `event.data.body` in Full request mode.
-- Expect the exact action types and positive integer counts. For example, `{"email":{"count":1,"fields":{"to":"operator@example.com","subject":"Ready"}}}`. Only email supports fields (to and subject, matching every email). Use `{}` to require zero actions. Omitting expected_actions leaves an event unchecked. If intent is unclear, explain the gap before approval.
+- Expect the exact action types and positive integer counts. For example, `{"email":{"count":1,"fields":{"to":"operator@example.com","subject":"Ready"}}}`. Only email supports fields (to and subject, matching every email). Use `{}` for a successful run that takes no action. A deliberate Liquid error fails the run, even with `{}`. Check that failure separately, inspect the message and absence of actions, and keep the live error behavior intact. Omitting expected_actions leaves an event unchecked. If intent is unclear, explain the gap before approval.
 - Use supplied data even during preview. Never replace a supplied order or callback with a constant fixture. Stub external reads separately and keep write actions visible for permission inference. In Liquid, empty strings and the string "false" are truthy. Guard missing recipients and normalize custom flags according to the sender’s types. Use the json filter for dynamic action values and escape untrusted HTML.
 - Shopify reads are synchronous via the shopify filter. Writes use asynchronous actions. Check for loops on updates, use admin_graphql_api_id for webhook mutations and select userErrors { field message }. Check callback identity and success before follow-up actions.
-- Run the available Mechanic preview on the exact draft. Inspect proposed payloads beyond the checked fields. On failure, fix the cause in the script, preserve independent examples and expectations, then rerun. Treat skipped or unchecked tests separately from passed tests. Report what actually ran. Preview cannot prove delivery or live Shopify behavior.
-- Keep saving, enabling and running separate from drafting. In the staging pilot, require human confirmation of the exact previewed Task before saving it disabled. After an edit or an expired review, preview again. Never transfer receipts between clients or shops. Never infer approval from a writing request.
+- Run the exact final draft through Mechanic preview. With the CLI use `mechanic tasks preview <file> --json`. For an already approved live-read session, use `mechanic tasks test <draft> --case N --json` on each saved case within scope. Never request live reads just to exercise fictional cases. If blocked, preserve the cases and name the missing check.
+- Verify the result for every saved expectation. Inspect proposed payloads beyond the fields Mechanic checks. Fix the script and rerun without weakening expectations. Separate intentional errors, unchecked cases and failures from passes. Say “would send” or “would update” for proposed actions. Preview cannot confirm delivery or a Shopify write.
+- When the outcome depends on multiple events, test the sequence as well as the individual Preview Events. For a customer account Form starting one Task, use `mechanic forms test` with approved simulation access. Follow the workflow instructions in `mechanic-cli`. For callbacks or scheduled events, add `--replay` and check each repeated proposal, including after success. Protect each effect where possible and rerun with the same expectations. Flag unproven protections. Check paths that should stop. For unsupported entry points, identify the untested transitions.
+- Keep saving, enabling and running separate from drafting. For a Shopify review, ask the person to check the exact previewed Task before saving it disabled. After an edit or an expired review, preview again. Never transfer receipts between clients or shops. Never infer approval from a writing request.
 
 ## Shop access and review
 
 CLI 0.3.0 and MCP 0.2.0 introduced optional production summaries. For a user-supplied exact name, use `mechanic ai access --json` or MCP `get_automation_access` first, then `mechanic ai access --kind task --name "Example" --json` or `inspect_shop_automation`. The owner controls this separately per shop under **Settings → General → Ask Mechanic**. A summary describes structure only. Never reconstruct an export from it or use broader token access to bypass a denial. Ordinary token permissions are independent. Use an authorized export for edits.
 
-The reviewed creation and activation tools are separately gated on staging. On production, use the builder for human review. Existing authorized CLI sync and Function commands have their own effects and permissions. Never switch to them to work around a rejected review.
+Saving a Task and enabling it require separate decisions. Use the builder for human review when a review link is unavailable. Existing authorized CLI sync and Function commands have their own effects and permissions. Never switch to them to work around a rejected review.
 
 ## Output Format
 
@@ -59,7 +72,18 @@ The complete importable format:
   "perform_action_runs_in_sequence": false,
   "online_store_javascript": null,
   "order_status_javascript": null,
-  "preview_event_definitions": []
+  "preview_event_definitions": [
+    {
+      "description": "Tag a qualifying order",
+      "event_attributes": {"topic": "shopify/orders/create", "data": {"admin_graphql_api_id": "gid://shopify/Order/42", "tags": "wholesale"}},
+      "expected_actions": {"shopify": {"count": 1}}
+    },
+    {
+      "description": "Skip an untagged order",
+      "event_attributes": {"topic": "shopify/orders/create", "data": {"admin_graphql_api_id": "gid://shopify/Order/43", "tags": ""}},
+      "expected_actions": {}
+    }
+  ]
 }
 ```
 
@@ -209,7 +233,7 @@ This comes up most often in `event.preview` scaffolding. If you need to build ne
 
 1. **Establish the behavior.** Identify the trigger, qualifying records, intended effects, and relevant existing behavior. Ask only when a missing detail changes the result. Use options for merchant-specific values instead of inventing IDs, recipients, or thresholds; document assumptions.
 2. **Inspect a relevant precedent.** Search the Mechanic task library and read the matching task code before adapting it. Preserve unrelated option keys, dynamic subscriptions, execution settings, API version, and preview definitions. For unfamiliar integrations, search mechanism and outcome variants before concluding that the task is unsupported. Use the available Mechanic MCP or local task-library checkout; do not assume a particular tool name exists.
-3. **Check the runtime contract.** Use the relevant references below and official docs. When a `mechanic-api` checkout is available, inspect its implementation and specs for uncertain Liquid tags, action results, preview behavior, and user inputs. Follow that checkout's repository instructions. The key sources are `app/lib/mechanic/liquid/`, `app/lib/mechanic/actions/`, `app/models/concerns/event/liquid_concern.rb`, and their specs.
+3. **Check runtime behavior.** Use the relevant references below and the official docs. For uncertain Liquid tags or event inputs, test the smallest representative example in a Preview Event. For action results, check recorded evidence when authorized.
 4. **Write and exercise the task.** Use realistic data for each topic, matching and nonmatching inputs, and callback failures when relevant. Prefer [verified task patterns](references/verified-task-patterns.md) for async callbacks, dry runs, email fallbacks, or pagination.
 5. **Validate the actual output.** Parse the JSON export, render the Liquid with Mechanic's preview tooling when available, inspect the emitted actions and errors, and validate rendered GraphQL against the target API version using available schema tools. Replace Liquid interpolation with representative values for standalone GraphQL validation. Correct findings and recheck affected operations. Schema validation alone does not prove Liquid, permissions, or business behavior.
 6. **Deliver with evidence.** Provide the requested artifact, useful setup/test instructions, and an accurate description of checks that ran. If runtime or schema validation was unavailable, say so briefly instead of claiming the task was tested. Do not publish or run live actions as part of a writing-only request.
@@ -224,7 +248,7 @@ task logic itself. After writing or changing task JSON or helper files, use the
 
 ### Preview Mode (Required - must cover EVERY event topic)
 
-Exercise each subscribed topic using suitable preview events or stub data; separate stub blocks are only needed where the data differs. Include matching and nonmatching cases for important conditions. Preview queries cannot fetch live Shopify data, so execute `query | shopify` to record read permissions, then replace its result with a realistic fixture. Render the real Shopify actions during preview so Mechanic can infer write permissions; preview actions are never performed. Do not hide all mutations behind test mode or an early preview exit.
+Save Preview Events for every subscribed topic. Use separate stubs only for external reads whose results differ. Include matching and nonmatching cases for important conditions. Preview queries cannot fetch live Shopify data, so execute `query | shopify` to record read permissions, then replace its result with a realistic fixture. Render the real Shopify actions during preview so Mechanic can infer write permissions; preview actions are never performed. Do not hide all mutations behind test mode or an early preview exit.
 
 Use fixtures with the same shape as live data: webhook fields use names like `first_name` and `admin_graphql_api_id`, while GraphQL selections use `firstName` and GID-valued `id`. A fixture that invents a field can make broken live code appear to work.
 
@@ -530,15 +554,9 @@ Check the applicable items before delivery; do not present this checklist unless
 - [ ] Helpful `docs` with first paragraph as a clear summary
 - [ ] Sensible option defaults
 
-## Checking the Maintained Examples
+## Check an example
 
-When a local `mechanic-api` checkout with installed Ruby dependencies is available, run the offline behavior checks from that checkout:
-
-```sh
-bundle exec ruby /path/to/mechanic-task-writer/scripts/check_examples.rb /path/to/mechanic-api
-```
-
-The script uses Mechanic's Liquid renderer and local fixtures, replacing Shopify reads; it does not save tasks, perform actions, or call Shopify. Rails initialization still follows the API checkout's normal environment setup. These checks cover the maintained examples, not arbitrary generated tasks; validate the actual task separately.
+Use [Preview Events](https://learn.mechanic.dev/core/tasks/previews) to try the example with fictional inputs. Check a case that should produce an action and one that should stop. Compare the recipient, subject or mutation target as well as the action count. A successful render cannot establish that an external service accepted a request.
 
 ## Reference Files
 

@@ -162,10 +162,8 @@ Paginate every connection whose full contents matter, including nested connectio
 {% endif %}
 ```
 
-## Runtime sources
+## Check what failed
 
-- `mechanic-api/app/lib/mechanic/actions/shopify_action.rb`: GraphQL and mutation errors fail the action.
-- `mechanic-api/app/lib/mechanic/liquid/tags/action_tag.rb`: action output and metadata controls.
-- `mechanic-api/app/lib/mechanic/liquid/tags/error_tag.rb` and `app/models/task_run.rb`: rendered errors fail the task before action staging; the tag alone does not terminate Liquid.
-- `mechanic-api/app/models/concerns/event/liquid_concern.rb`: event variables and normalized user-form input.
-- [Mechanic previews](https://learn.mechanic.dev/core/tasks/previews) and [action results](https://learn.mechanic.dev/techniques/responding-to-action-results).
+A Task run can succeed while a later Shopify action fails. Look for GraphQL or mutation errors in the action result. A rendered Liquid error fails the Task before actions are queued. The error tag alone does not stop Liquid evaluation.
+
+See [Mechanic previews](https://learn.mechanic.dev/core/tasks/previews) and [action results](https://learn.mechanic.dev/techniques/responding-to-action-results).

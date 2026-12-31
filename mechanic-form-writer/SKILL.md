@@ -1,15 +1,27 @@
 ---
 name: mechanic-form-writer
 metadata:
-  version: "1.1.0"
+  version: "1.1.5"
 description: Create, edit and test portable Mechanic Forms for storefronts, Shopify POS, customer accounts and order status. Use for fields, conditions, visibility, submissions and Form imports. For event automation use mechanic-task-writer. For checkout rules use mechanic-function-writer.
 ---
 
 # Write a Mechanic Form
 
+For a Form that starts a Task, distinguish receipt from completion. Say “We received your request” until the write has actually succeeded. Before enabling an update, decide whether an empty answer should clear a value, keep it or be rejected. Test that choice and a failed write. Explain what the customer will see in each case.
+
 Start with the requested audience, where the Form appears, what to collect and where answers should go. For edits preserve the merchant's exported definition, existing field IDs, submission keys, choices, step order and conditions except where the request changes them. Use synthetic examples. Never request a customer record, attachment, shop credential or production submission to test a Form.
 
 Return a single portable `mechanic/form` JSON object with envelope version 1, a `definition` and a `webhook` value. Keep test cases in a separate array. Use the [schema](references/schema.json) for structure and the builder validator for cross-field rules. For a new Form use `webhook: null` unless the user provided a specific portable webhook name and topic. Omit shop IDs, task IDs and webhook IDs. A reference to a webhook is a hint for review. It does not connect it.
+
+## Check the Form and its receiving Task
+
+For a new Form, include a separate cases file with expected field values and validation errors. Run `mechanic forms validate <file>` and `mechanic forms preview <file> --cases <cases.json> --json` even when the request only asks for a build. Use field IDs for inputs and submission keys for output.
+
+When a Form starts a Task, also use `mechanic-task-writer`. Save matching and rejected events with `expected_actions` inside the Task. Feed the submitted keys into `event.data.answers`. Run `mechanic tasks preview <task-file> --json` on the final Task and inspect the proposed action’s owner and values. Report both results separately. If either cannot run, say which behavior is unverified.
+
+If the outcome depends on the Form handing off to a Task, also test the sequence. For a customer account Form, follow the workflow instructions in `mechanic-cli`. Use `mechanic forms test --example`, then `mechanic forms test <form.json> --task <task.json> --cases <scenarios.json> --json` with approved simulation access. For callbacks or scheduled work add `--replay`, advance through the delayed events and check what would happen again. Fix repeat effects where possible and rerun without changing expected behavior. Check when the workflow should stop. This follows one Task and its own callbacks and scheduled events. For other surfaces, describe the untested handoff.
+
+For a signed-in customer, use a `customer_account` Form with a Task destination and a literal user topic. Check both `event.source` and `event.data.form.surface`. Mechanic supplies `event.data.customer.id` (integer), `event.data.customer.admin_graphql_api_id` (GID) and `event.data.form` with id, revision and request_digest. Never take identity from an answer. In a synthetic Preview Event put `source: "customer_account"` alongside `topic` and `data` under `event_attributes`. Include a case without that trusted source and expect zero actions. Keep the same identity checks during preview.
 
 ## Shop access and review
 
