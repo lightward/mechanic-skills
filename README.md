@@ -13,32 +13,19 @@ These skills work with any coding agent that supports the [Agent Skills](https:/
 | [mechanic-form-writer](mechanic-form-writer/SKILL.md) | Write a portable Form and check synthetic answers, conditional fields and submitted keys. |
 | [mechanic-function-writer](mechanic-function-writer/SKILL.md) | Write a discount, bundle, checkout validation, delivery or payment rule and test it with sample carts. |
 
+## Start with Claude Code or Codex
+
+Already using a shop token? Keep your project, environment and token in place. Ask “Why has my Task been failing this week?” and include the exact Task name. For one event in a project, give its ID and ask what happened.
+
+For connected Task work, ask the assistant to run `mechanic start --shop example.myshopify.com --json` with your shop domain. Approve personal access in Shopify only if you trust that tool with private event history and direct Task publishing. Tell the assistant when you approve. It repeats the command to finish and can reuse that connection for up to 24 hours. No shop token or MCP setup is required.
+
+For a single failure, use **Copy prompt for Claude Code or Codex** on the event in Mechanic. Open the named link in Shopify and confirm the shop and requested access. The copied prompt uses Node.js 22+ and `npx` with CLI 0.4.0. It can explain an event without installing skills, setting up a project or granting publishing access. Reply “approved” in the same tool. When a session expires, paste the event prompt again. For ongoing work, [install](#installation) both `mechanic-cli` and `mechanic-task-writer`. Start a new conversation in a private shop project. [See how to debug, fix and build Tasks with the CLI](mechanic-cli/SKILL.md).
+
+Installing skills adds instructions. It doesn’t install the CLI or grant shop access. Claude Code and Codex keep separate Shopify approvals. Testing a fix leaves the Task unchanged. When asked to save, the assistant sends a second Shopify link for the exact change to the existing Task. New Tasks carry their own Preview Events and Expected Outcomes. The [CLI skill](mechanic-cli/SKILL.md) explains how to run them, compare edits and request Shopify reads only when needed. Forms use separate submission cases, and Functions keep their test carts in the definition. When the outcome depends on multiple events, also test the sequence. The CLI supports a customer account Form, its receiving Task and that Task’s own callbacks and scheduled events.
+
 ## Choose the right access
 
-Use [owner-approved summaries](mechanic-cli/references/automation-summaries.md) for a named automation. The opt-in controls these read-only tools separately from the permissions of an ordinary shop token. Keep production lookups separate from staging reviews. For [product and variant metafields, batch dates and inline links](mechanic-form-writer/references/gift-batch.json), use CLI 0.3.1+ or MCP 0.2.1+.
-
-## Local authoring checks
-
-Use matching builds for the staging pilot. Read the [Task review](mechanic-cli/references/stateless-task-authoring.md) and [Form and Function review](mechanic-cli/references/reviewed-builder-creation.md) instructions first. Staging saves require human confirmation. A separate, optional [live change review](mechanic-cli/references/reviewed-live-changes.md) covers enabling and disabling Tasks, publishing and unpublishing Forms, and activating and deactivating Functions. Each action needs fresh confirmation and can affect a real shop. Installing the released skills does not enable shop access or activate an assistant.
-
-The skill folders own the writing instructions. The UI supplies Form templates, portable schemas and the builders used to check examples. The sync scripts regenerate the clients’ pinned copies. The API verifies the digest and uses the guide selected in the saved tool call. Form cases travel separately from the definition. Function test carts stay inside it.
-
-In a local fish terminal from mechanic-skills, with sibling checkouts, Node 22 and dependencies installed, run the following. Adjust the four paths for separate worktrees.
-
-```fish
-set -l ui (realpath ../mechanic-ui)
-set -l api (realpath ../mechanic-api)
-set -l cli (realpath ../mechanic-cli)
-set -l mcp (realpath ../mechanic-mcp)
-node --test scripts/*.test.mjs
-node scripts/sync-task-writer.mjs --check $api $mcp $cli
-node $ui/utils/syncPortableWriters.mjs --check (pwd) $api $cli $mcp
-npm --prefix $cli run build
-npm --prefix $mcp run build
-node scripts/check-portable-writers.mjs $ui $api $cli $mcp
-```
-
-For an intentional update, bump the affected skill version and rerun the relevant sync command without `--check`. Review generated changes, rebuild and repeat the checks. The parity test uses the UI tool dispatcher, pinned Rails guide, built CLI and MCP over stdio. It checks a POS Form and a payment rule with both correct examples and deliberate mistakes. No model or shop credentials are needed.
+Use [owner-approved summaries](mechanic-cli/references/automation-summaries.md) for a named automation. The opt-in controls these read-only tools separately from the permissions of an ordinary shop token. Keep read-only lookups separate from requests to save or activate changes. For [product and variant metafields, batch dates and inline links](mechanic-form-writer/references/gift-batch.json), use CLI 0.3.1+ or MCP 0.2.1+.
 
 ## Installation
 
@@ -91,17 +78,12 @@ Mechanic Skills is released into the public domain under [the Unlicense](./UNLIC
 
 A change to a builder, a Task preview rule, a guide or a reference needs review across clients. The public lock records SHA-256 fingerprints only. Each repository checks its own sources and generated files against the same pinned skills commit. UI CI also rebuilds the API guides and both engines from its own source. Package checks run against an offline installation of the archive. A scheduled comparison with the public default branch detects clients left behind after a skills update.
 
-For a coordinated change, use the intended release revisions in sibling checkouts. Verify the Forms features in the release before updating the lock. In a local fish terminal from mechanic-skills, regenerate the outputs, run the cross-client checks above and then record the reviewed result.
+To check the examples and the current guide in a local fish terminal, run these commands from the repository root with Node.js 22 or newer.
 
 ```fish
-node scripts/sync-task-writer.mjs ../mechanic-api ../mechanic-cli ../mechanic-mcp
-node ../mechanic-ui/utils/syncPortableWriters.mjs . ../mechanic-api ../mechanic-cli ../mechanic-mcp
-node scripts/check-portable-writers.mjs ../mechanic-ui ../mechanic-api ../mechanic-cli ../mechanic-mcp
-node scripts/verify-authoring.mjs --record ../mechanic-ui ../mechanic-api ../mechanic-cli ../mechanic-mcp
 node --test scripts/*.test.mjs
+node scripts/verify-authoring.mjs skills .
 ```
-
-Review the changed fingerprints with the source diffs. Pin the resulting skills commit in each companion authoring workflow. If a client fails, fix the source or regenerate from the reviewed release before publishing. Never pull live shop data for these tests.
 
 ### Shop event guidance
 

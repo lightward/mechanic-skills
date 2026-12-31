@@ -112,6 +112,11 @@ try {
       },
       guide,
     );
+    if (form) {
+      assert(examples['order-update'].definition.information);
+      const blocked = await builderTool(name, { family: 'order-update' }, permissions);
+      assert.equal(blocked.output.valid, false);
+    }
     console.log(kind, guide.version, guide.sha256);
     const sample = read(
       join(dir, form ? family + '.json' : 'payment-threshold.example.json'),

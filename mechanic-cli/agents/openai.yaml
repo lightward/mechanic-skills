@@ -1,4 +1,4 @@
 interface:
   display_name: "Mechanic CLI"
-  short_description: "Manage tasks and Function drafts with the Mechanic CLI."
+  short_description: "Trace workflows, test drafts and manage Mechanic Tasks."
   default_prompt: "Use $mechanic-cli to inspect the shop project, compare proposed changes, and preview the requested task or Function."

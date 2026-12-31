@@ -1,11 +1,15 @@
 ---
 name: mechanic-function-writer
 metadata:
-  version: "1.2.0"
+  version: "1.2.3"
 description: Author, edit and test portable Mechanic Function JSON for discounts, cart and checkout validation, bundles, delivery options and payment methods. Use for a rule a merchant will review in the Mechanic Functions builder. Use mechanic-task-writer for event-driven Liquid tasks.
 ---
 
 # Write a Mechanic Function
+
+Include saved carts with independently calculated Expected Outcomes on every new rule, even if the merchant only asks for a build. Cover who qualifies, who does not and the boundary that matters. Run `mechanic functions validate <file>` and `mechanic functions preview <file> --json` on the final file. Compare each result with the request. Report estimates and unverified checkout behavior separately.
+
+For item discounts, derive product scope from the request. When eligibility depends only on the buyer and an item field, use `"collection": "All collections"` and no collection filter. Any other name, even `"All products"`, restricts the discount to one collection. Include two otherwise identical qualifying carts in different collections. Expect equal savings unless the merchant asked for a collection limit. Explain any assumed scope before activation.
 
 For an existing rule, start with the merchant’s **View definition** JSON. For a new rule, choose a matching example below. Return one complete importable file with `format` set to `mechanic/function` and both version fields set to 1. The [v1 schema](references/schema.json) defines the supported fields. If the requested behavior cannot be represented, explain the specific limitation before offering a narrower rule.
 
